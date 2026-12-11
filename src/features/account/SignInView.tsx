@@ -1,4 +1,5 @@
 import { Glyph, type SymbolName } from '../../components/Glyph';
+import { KeyboardInset } from '../../components/KeyboardInset';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -31,7 +32,8 @@ export function SignInView() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.groupedBackground }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardInset>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" enabled={Platform.OS === 'ios'}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingVertical: 32 }}>
           <View style={s.hero}>
             <AppLogo />
@@ -89,6 +91,7 @@ export function SignInView() {
           <ConsentNote />
         </ScrollView>
       </KeyboardAvoidingView>
+      </KeyboardInset>
       <LoadingOverlay visible={account.busy} message={tr('Signing in…')} />
     </SafeAreaView>
   );

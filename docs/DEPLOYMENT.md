@@ -69,7 +69,7 @@ Edit this document in the Firebase console (Firestore → `config` → `app`). T
 **Latest versions are automatic.** The scheduled function `syncStoreVersions` reads the live version from the App Store (Apple's public lookup) and from Google Play (production track, fully rolled-out releases only, so a 20% rollout does not trigger the banner) and writes them to `config/app`. It creates the document if it is missing and never lowers a value.
 - iOS needs nothing else.
 - Android needs a one-time setup: Play Console → **Users and permissions** → **Invite new users** → the Cloud Run service account of your functions (Google Cloud Console → Cloud Run → any function → **Security** tab shows it, usually `<project number>-compute@developer.gserviceaccount.com`). Give it access to the app with the permission to view app information and release status. Also enable the **Google Play Android Developer API** in Google Cloud Console → APIs & Services. Until then the log says "Google Play lookup failed" and only iOS is updated.
-- Name the Play release with the version number (for example `1.2.1` or the default `14 (1.2.1)`), because the function reads the version from the release name.
+- Name the Play release with the version number (for example `1.2.2` or the default `15 (1.2.2)`), because the function reads the version from the release name.
 - To check or run it now: Google Cloud Console → Cloud Scheduler → `firebase-schedule-syncStoreVersions-…` → **Force run**, then read the function's logs ("Store versions").
 
 Feedback sent from the app is saved in the `feedback` collection (Firestore → `feedback`). Only the server writes it, and only you can read it.
@@ -156,6 +156,10 @@ Command-line alternative: after the one-time setup, add a release signing config
 3. Release name: the version (for example `1.1.2`). Release notes: paste the tagged block from `store-assets/store-listing.md` (`<en-US> … </en-US>`, one tag per language).
 4. **Next**, read the warnings, and start with a **staged rollout** (20%). For a riskier release, use Internal testing first.
 5. **Publishing overview**: send changes for review. Check that App access holds your demo account, and answer any new declaration. Choose "No" for the China security and AI-content questions.
+
+### Seasonal icon
+
+`src/services/SeasonalIcon.ts` switches the home-screen icon to the Christmas one (`assets/icon-christmas.png` for iOS, `assets/android-icon-christmas-foreground.png` for Android) from 1 to 29 December, and back to the normal icon afterwards. It runs when the app opens, so a phone changes the icon the next time the app is used. iOS shows its own notice when an icon changes. The icons are declared in the `expo-alternate-app-icons` entry in `app.config.ts`, so a prebuild is needed after changing them. To drop the feature, remove that plugin entry and the call in `src/app/_layout.tsx`.
 
 ## 5. After release
 

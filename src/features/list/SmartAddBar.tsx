@@ -13,7 +13,7 @@ import { colorFromHex, useTheme } from '../../theme/theme';
 
 const SEPARATORS = /[,;\n+]/;
 
-export function SmartAddBar({ catalog, onSubmit, onScan }: { catalog: GroceryItem[]; onSubmit: (text: string) => void; onScan?: () => void }) {
+export function SmartAddBar({ catalog, onSubmit, onScan, bare }: { catalog: GroceryItem[]; onSubmit: (text: string) => void; onScan?: () => void; bare?: boolean }) {
   const t = useTheme();
   const input = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [text, setText] = useState('');
@@ -60,7 +60,7 @@ export function SmartAddBar({ catalog, onSubmit, onScan }: { catalog: GroceryIte
   };
 
   return (
-    <View style={[s.bar, { backgroundColor: t.isDark ? 'rgba(28,28,30,0.94)' : 'rgba(249,249,249,0.94)', borderTopColor: t.separator }]}>
+    <View style={bare ? s.bare : [s.bar, { backgroundColor: t.isDark ? 'rgba(28,28,30,0.94)' : 'rgba(249,249,249,0.94)', borderTopColor: t.separator }]}>
       {focused && matches.length > 0 ? (
         <ScrollView horizontal keyboardShouldPersistTaps="always" showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }} style={{ marginBottom: 8 }}>
           {matches.map((m) => (
@@ -94,6 +94,7 @@ export function SmartAddBar({ catalog, onSubmit, onScan }: { catalog: GroceryIte
 }
 
 const s = StyleSheet.create({
+  bare: { paddingVertical: 10 },
   bar: { paddingVertical: 10, borderTopWidth: StyleSheet.hairlineWidth },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999 },
   preview: { fontSize: 12, paddingHorizontal: 24, marginBottom: 6 },

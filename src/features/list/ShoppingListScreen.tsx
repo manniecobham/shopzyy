@@ -14,6 +14,7 @@ import { continuesClosedTrip, totalMatchesTrip, tripSkipKey } from '../../logic/
 import { LIST_GROUPINGS, groupingIcon, groupingTitle } from '../../models/enums';
 import type { GroceryItem, Household } from '../../models/entities';
 import { itemHistory, purchaseItemName, purchaseMemberName, purchaseQuantityText } from '../../models/itemOps';
+import { KeyboardInset } from '../../components/KeyboardInset';
 import { UpdateBanner } from '../shared/UpdateBanner';
 import { shouldAskForReview } from '../../lib/reviewPrompt';
 import { askForReview } from '../../services/rateApp';
@@ -199,7 +200,8 @@ export function ShoppingListScreen({ household }: { household: Household }) {
         }} />
       <View style={{ flex: 1 }}>
         <ListBackdrop household={household} />
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <KeyboardInset>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" enabled={Platform.OS === 'ios'}>
           <SectionList
             sections={data}
             keyExtractor={(i) => i.id}
@@ -237,6 +239,7 @@ export function ShoppingListScreen({ household }: { household: Household }) {
             <SmartAddBar catalog={catalog} onSubmit={addText} onScan={startScan} />
           </View>
         </KeyboardAvoidingView>
+        </KeyboardInset>
       </View>
 
       {editing ? <ItemEditorView item={editing} householdID={household.id} onClose={() => setEditing(null)} /> : null}
@@ -250,7 +253,7 @@ export function ShoppingListScreen({ household }: { household: Household }) {
       ) : null}
       <InlineLoading visible={scanning} message={tr('Reading receipt…')} />
       {receipt ? (
-        <ReceiptReviewSheet receipt={receipt} household={household} listItems={listItems} onCancel={() => setReceipt(null)}
+        <ReceiptReviewSheet receipt={receipt} household={household} listItems={listItems} catalog={catalog} onCancel={() => setReceipt(null)}
           onConfirm={(r) => {
             setReceipt(null);
             setTimeout(() => {

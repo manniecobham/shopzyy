@@ -40,7 +40,7 @@ const config: ExpoConfig = {
   name: 'Shopzyy',
   slug: 'shopzyy',
   scheme: 'shopzyy',
-  version: '1.2.1',
+  version: '1.2.2',
   orientation: 'portrait',
   locales: { es: './locales/es.json', fr: './locales/fr.json', nl: './locales/nl.json', de: './locales/de.json', it: './locales/it.json' },
   icon: './assets/icon.png',
@@ -48,7 +48,7 @@ const config: ExpoConfig = {
   ios: {
     supportsTablet: false,
     bundleIdentifier: 'com.manniedev-team.shopzy',
-    buildNumber: '16',
+    buildNumber: '17',
     googleServicesFile: IOS_FIREBASE_FILE,
     infoPlist: {
       UIBackgroundModes: ['remote-notification'],
@@ -62,7 +62,7 @@ const config: ExpoConfig = {
   },
   android: {
     package: 'com.manniedevteam.shopzyy',
-    versionCode: 14,
+    versionCode: 15,
     googleServicesFile: ANDROID_FIREBASE_FILE,
     adaptiveIcon: {
       backgroundColor: '#1D9D67',
@@ -102,6 +102,11 @@ const config: ExpoConfig = {
     ['expo-sensors', { motionPermission: 'Shopzyy uses motion sensing so you can shake your phone to undo the last change to your list.' }],
     ['expo-image-picker', { microphonePermission: false, photosPermission: 'Choose a photo of a receipt to read on your device, or a picture for your household. Receipt photos are never saved or uploaded.', cameraPermission: 'Take a photo of a receipt to read it on your device. The photo is never saved or uploaded.' }],
     ['react-native-document-scanner-plugin', { cameraPermission: 'Take a photo of a receipt to read it on your device. The photo is never saved or uploaded.' }],
+    ['expo-alternate-app-icons', [{
+      name: 'Christmas',
+      ios: './assets/icon-christmas.png',
+      android: { foregroundImage: './assets/android-icon-christmas-foreground.png', backgroundColor: '#1D9D67' },
+    }]],
     ['expo-splash-screen', { backgroundColor: '#1E9E68', dark: { backgroundColor: '#1E9E68' } }],
     ['expo-localization', { supportedLocales: { ios: ['en', 'es', 'fr', 'nl', 'de', 'it'], android: ['en', 'es', 'fr', 'nl', 'de', 'it'] } }],
   ],

@@ -80,3 +80,25 @@ describe('skin tones', () => {
     expect(toneOf('👩\u{1F3FE}‍🦱')).toBe(4);
   });
 });
+
+describe('keyboard overlap', () => {
+  const { keyboardOverlap } = jest.requireActual('../src/lib/keyboardOverlap');
+  test('pads only by what the keyboard really covers', () => {
+    expect(keyboardOverlap(130, 1100, 733)).toBe(497);
+    expect(keyboardOverlap(130, 603, 733)).toBe(0);
+    expect(keyboardOverlap(130, 1100, 0)).toBe(0);
+  });
+});
+
+describe('seasonal icon', () => {
+  const { isChristmasSeason, wantedIcon } = jest.requireActual('../src/services/SeasonalIcon');
+  test('is on from 1 to 29 December and off otherwise', () => {
+    expect(isChristmasSeason(new Date(2026, 11, 1))).toBe(true);
+    expect(isChristmasSeason(new Date(2026, 11, 29, 23, 59))).toBe(true);
+    expect(isChristmasSeason(new Date(2026, 11, 30))).toBe(false);
+    expect(isChristmasSeason(new Date(2026, 10, 30))).toBe(false);
+    expect(isChristmasSeason(new Date(2027, 0, 5))).toBe(false);
+    expect(wantedIcon(new Date(2026, 11, 12))).toBe('Christmas');
+    expect(wantedIcon(new Date(2026, 5, 12))).toBeNull();
+  });
+});

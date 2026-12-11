@@ -509,5 +509,7 @@ const nl: Record<string, string> = {
   "What would you like to tell us?": "Wat wil je ons vertellen?",
   "You can contact me at my account email": "Je mag contact met me opnemen via het e-mailadres van mijn account",
   "Your feedback was sent. We read every message.": "Je feedback is verstuurd. We lezen elk bericht.",
+  "Add an item": "Artikel toevoegen",
+  "Something you bought that isn't listed above? Add it here. It ticks off a matching list item, or is saved as a new bought item.": "Iets gekocht dat hierboven niet staat? Voeg het hier toe. Het vinkt een passend lijstartikel af of wordt opgeslagen als nieuw gekocht artikel.",
 };
 export default nl;

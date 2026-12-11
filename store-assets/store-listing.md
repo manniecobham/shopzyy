@@ -1,4 +1,4 @@
-# Shopzyy: store listing for 1.2.1
+# Shopzyy: store listing for 1.2.2
 
 Everything App Store Connect and Google Play Console ask for, in the order they ask for it. Copy each value into its field. Items in **[square brackets]** are for you to fill in.
 
@@ -6,8 +6,8 @@ Everything App Store Connect and Google Play Console ask for, in the order they 
 
 | | iOS | Android |
 |---|---|---|
-| Version | 1.2.1 | 1.2.1 |
-| Build | 16 | versionCode **14** (1.2.0 used 13, set in `app.config.ts`) |
+| Version | 1.2.2 | 1.2.2 |
+| Build | 17 | versionCode **15** (1.2.1 used 14, set in `app.config.ts`) |
 | Bundle / package | `com.manniedev-team.shopzy` | `com.manniedevteam.shopzyy` |
 | Minimum OS | iOS 16.4 | Android 7.0 (API 24), as set by the project |
 | Price | Free, no in-app purchases | Free, no in-app purchases |
@@ -33,8 +33,8 @@ Everything App Store Connect and Google Play Console ask for, in the order they 
 
 ### iOS (Xcode, no EAS)
 
-1. In `app.config.ts`, check `version` and `ios.buildNumber`. Every upload needs a build number higher than the last one for the same version. App Store Connect refuses a version that is already approved, so a new release needs a new version (1.2.1 is the current one; 1.2.0 was uploaded before it).
-2. `ios/` is generated from `app.config.ts`. Run `npm run prebuild:prod` before archiving so it carries version 1.2.1 and build 16 and the production Firebase files. It resets signing, so reselect your team under Signing & Capabilities afterwards, and check General shows Version 1.2.1 and Build 16.
+1. In `app.config.ts`, check `version` and `ios.buildNumber`. Every upload needs a build number higher than the last one for the same version. App Store Connect refuses a version that is already approved, so a new release needs a new version (1.2.2 is the current one; 1.2.2 is already live in the App Store).
+2. `ios/` is generated from `app.config.ts`. Run `npm run prebuild:prod` before archiving so it carries version 1.2.2 and build 17 and the production Firebase files. It resets signing, so reselect your team under Signing & Capabilities afterwards, and check General shows Version 1.2.2 and Build 17.
 3. Open `ios/Shopzyy.xcworkspace`. Destination: **Any iOS Device (arm64)**. Signing: Automatically manage signing, with your team.
 4. **Product → Clean Build Folder**, then **Product → Archive**.
 5. **Distribute App → App Store Connect → Upload**. Warnings about missing debug symbols for React and Expo frameworks are harmless.
@@ -82,7 +82,7 @@ Terms of use say users must be 18 or older. That is a legal term, separate from 
 
 Answer **None / No** to every content question: cartoon or realistic violence, sexual content or nudity, profanity, horror, alcohol, tobacco or drugs, gambling, medical information, mature or suggestive themes, contests, and unrestricted web access. For user-generated content, select the answer that applies to private sharing only: lists are shared only with people the user invites, nothing is public, and there is no chat.
 
-### Version information (1.2.1)
+### Version information (1.2.2)
 
 | Field | Value | Limit |
 |---|---|---|
@@ -149,9 +149,9 @@ Made by MannieDev.
 #### What's New (4000 limit)
 
 ```
-• Choose any emoji as your avatar with the new emoji keypad.
-• Send feedback and rate Shopzyy from Settings.
-• Shopzyy now tells you when a new version is available.
+• Receipt scan: add items the scan missed right in the review, with suggestions, units and emoji.
+• Android: the add bar and text fields now stay above the keyboard.
+• A festive Christmas icon until 29 December.
 • Smaller fixes and polish.
 ```
 
@@ -348,7 +348,7 @@ bundletool dump manifest --bundle=app-release.aab | grep uses-permission
 
 | Field | Value |
 |---|---|
-| Release name | 1.2.1 |
+| Release name | 1.2.2 |
 | Countries | All, or your chosen list |
 | Pricing | Free |
 
@@ -362,12 +362,12 @@ App Store "What's New" and Google Play "Release notes" (Play allows 500 characte
 
 | Language | Text |
 |---|---|
-| English | • Choose any emoji as your avatar with the new emoji keypad.<br>• Send feedback and rate Shopzyy from Settings.<br>• Shopzyy now tells you when a new version is available.<br>• Smaller fixes and polish. |
-| Español | • Elige cualquier emoji como avatar con el nuevo teclado de emojis.<br>• Envía comentarios y valora Shopzyy desde Ajustes.<br>• Shopzyy ahora te avisa cuando hay una versión nueva.<br>• Pequeñas correcciones y mejoras. |
-| Français | • Choisissez n'importe quel emoji comme avatar avec le nouveau clavier d'emojis.<br>• Envoyez un avis et notez Shopzyy depuis les Réglages.<br>• Shopzyy vous prévient maintenant quand une nouvelle version est disponible.<br>• Petits correctifs et améliorations. |
-| Nederlands | • Kies elke emoji als avatar met het nieuwe emoji-toetsenbord.<br>• Stuur feedback en beoordeel Shopzyy via Instellingen.<br>• Shopzyy meldt nu wanneer er een nieuwe versie is.<br>• Kleine verbeteringen en afwerking. |
-| Deutsch | • Wähle mit der neuen Emoji-Tastatur ein beliebiges Emoji als Avatar.<br>• Sende Feedback und bewerte Shopzyy in den Einstellungen.<br>• Shopzyy meldet jetzt, wenn eine neue Version verfügbar ist.<br>• Kleine Korrekturen und Feinschliff. |
-| Italiano | • Scegli qualsiasi emoji come avatar con la nuova tastiera emoji.<br>• Invia feedback e valuta Shopzyy dalle Impostazioni.<br>• Shopzyy ora ti avvisa quando è disponibile una nuova versione.<br>• Piccole correzioni e miglioramenti. |
+| English | • Receipt scan: add items the scan missed right in the review, with suggestions, units and emoji.<br>• Android: the add bar and text fields now stay above the keyboard.<br>• A festive Christmas icon until 29 December.<br>• Smaller fixes and polish. |
+| Español | • Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó, con sugerencias, unidades y emojis.<br>• Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado.<br>• Un icono navideño hasta el 29 de diciembre.<br>• Pequeñas correcciones y mejoras. |
+| Français | • Scan de ticket : ajoutez dans la vérification les articles non détectés, avec suggestions, unités et emojis.<br>• Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier.<br>• Une icône de Noël jusqu'au 29 décembre.<br>• Petits correctifs et améliorations. |
+| Nederlands | • Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste, met suggesties, eenheden en emoji.<br>• Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord.<br>• Een kerstachtig icoon tot 29 december.<br>• Kleine verbeteringen en afwerking. |
+| Deutsch | • Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat, mit Vorschlägen, Einheiten und Emojis.<br>• Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur.<br>• Ein weihnachtliches Symbol bis zum 29. Dezember.<br>• Kleine Korrekturen und Feinschliff. |
+| Italiano | • Scansione scontrino: aggiungi nella revisione gli articoli non rilevati, con suggerimenti, unità ed emoji.<br>• Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera.<br>• Un'icona natalizia fino al 29 dicembre.<br>• Piccole correzioni e miglioramenti. |
 
 ### Google Play release notes, ready to paste
 
@@ -375,44 +375,44 @@ Play needs each language between its own tag. Paste this whole block into the re
 
 ```
 <en-US>
-• Choose any emoji as your avatar with the new emoji keypad.
-• Send feedback and rate Shopzyy from Settings.
-• Shopzyy now tells you when a new version is available.
+• Receipt scan: add items the scan missed right in the review, with suggestions, units and emoji.
+• Android: the add bar and text fields now stay above the keyboard.
+• A festive Christmas icon until 29 December.
 • Smaller fixes and polish.
 </en-US>
 
 <es-ES>
-• Elige cualquier emoji como avatar con el nuevo teclado de emojis.
-• Envía comentarios y valora Shopzyy desde Ajustes.
-• Shopzyy ahora te avisa cuando hay una versión nueva.
+• Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó, con sugerencias, unidades y emojis.
+• Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado.
+• Un icono navideño hasta el 29 de diciembre.
 • Pequeñas correcciones y mejoras.
 </es-ES>
 
 <fr-FR>
-• Choisissez n'importe quel emoji comme avatar avec le nouveau clavier d'emojis.
-• Envoyez un avis et notez Shopzyy depuis les Réglages.
-• Shopzyy vous prévient maintenant quand une nouvelle version est disponible.
+• Scan de ticket : ajoutez dans la vérification les articles non détectés, avec suggestions, unités et emojis.
+• Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier.
+• Une icône de Noël jusqu'au 29 décembre.
 • Petits correctifs et améliorations.
 </fr-FR>
 
 <nl-NL>
-• Kies elke emoji als avatar met het nieuwe emoji-toetsenbord.
-• Stuur feedback en beoordeel Shopzyy via Instellingen.
-• Shopzyy meldt nu wanneer er een nieuwe versie is.
+• Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste, met suggesties, eenheden en emoji.
+• Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord.
+• Een kerstachtig icoon tot 29 december.
 • Kleine verbeteringen en afwerking.
 </nl-NL>
 
 <de-DE>
-• Wähle mit der neuen Emoji-Tastatur ein beliebiges Emoji als Avatar.
-• Sende Feedback und bewerte Shopzyy in den Einstellungen.
-• Shopzyy meldet jetzt, wenn eine neue Version verfügbar ist.
+• Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat, mit Vorschlägen, Einheiten und Emojis.
+• Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur.
+• Ein weihnachtliches Symbol bis zum 29. Dezember.
 • Kleine Korrekturen und Feinschliff.
 </de-DE>
 
 <it-IT>
-• Scegli qualsiasi emoji come avatar con la nuova tastiera emoji.
-• Invia feedback e valuta Shopzyy dalle Impostazioni.
-• Shopzyy ora ti avvisa quando è disponibile una nuova versione.
+• Scansione scontrino: aggiungi nella revisione gli articoli non rilevati, con suggerimenti, unità ed emoji.
+• Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera.
+• Un'icona natalizia fino al 29 dicembre.
 • Piccole correzioni e miglioramenti.
 </it-IT>
 ```
@@ -423,12 +423,12 @@ The full English description is above. The other five languages need the descrip
 
 | Language | Subtitle (30) | Promotional text (170) | Keywords (100) | Play short description (80) |
 |---|---|---|---|---|
-| English | • Choose any emoji as your avatar with the new emoji keypad.<br>• Send feedback and rate Shopzyy from Settings.<br>• Shopzyy now tells you when a new version is available.<br>• Smaller fixes and polish. |
-| Español | • Elige cualquier emoji como avatar con el nuevo teclado de emojis.<br>• Envía comentarios y valora Shopzyy desde Ajustes.<br>• Shopzyy ahora te avisa cuando hay una versión nueva.<br>• Pequeñas correcciones y mejoras. |
-| Français | • Choisissez n'importe quel emoji comme avatar avec le nouveau clavier d'emojis.<br>• Envoyez un avis et notez Shopzyy depuis les Réglages.<br>• Shopzyy vous prévient maintenant quand une nouvelle version est disponible.<br>• Petits correctifs et améliorations. |
-| Nederlands | • Kies elke emoji als avatar met het nieuwe emoji-toetsenbord.<br>• Stuur feedback en beoordeel Shopzyy via Instellingen.<br>• Shopzyy meldt nu wanneer er een nieuwe versie is.<br>• Kleine verbeteringen en afwerking. |
-| Deutsch | • Wähle mit der neuen Emoji-Tastatur ein beliebiges Emoji als Avatar.<br>• Sende Feedback und bewerte Shopzyy in den Einstellungen.<br>• Shopzyy meldet jetzt, wenn eine neue Version verfügbar ist.<br>• Kleine Korrekturen und Feinschliff. |
-| Italiano | • Scegli qualsiasi emoji come avatar con la nuova tastiera emoji.<br>• Invia feedback e valuta Shopzyy dalle Impostazioni.<br>• Shopzyy ora ti avvisa quando è disponibile una nuova versione.<br>• Piccole correzioni e miglioramenti. |
+| English | • Receipt scan: add items the scan missed right in the review, with suggestions, units and emoji.<br>• Android: the add bar and text fields now stay above the keyboard.<br>• A festive Christmas icon until 29 December.<br>• Smaller fixes and polish. |
+| Español | • Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó, con sugerencias, unidades y emojis.<br>• Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado.<br>• Un icono navideño hasta el 29 de diciembre.<br>• Pequeñas correcciones y mejoras. |
+| Français | • Scan de ticket : ajoutez dans la vérification les articles non détectés, avec suggestions, unités et emojis.<br>• Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier.<br>• Une icône de Noël jusqu'au 29 décembre.<br>• Petits correctifs et améliorations. |
+| Nederlands | • Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste, met suggesties, eenheden en emoji.<br>• Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord.<br>• Een kerstachtig icoon tot 29 december.<br>• Kleine verbeteringen en afwerking. |
+| Deutsch | • Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat, mit Vorschlägen, Einheiten und Emojis.<br>• Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur.<br>• Ein weihnachtliches Symbol bis zum 29. Dezember.<br>• Kleine Korrekturen und Feinschliff. |
+| Italiano | • Scansione scontrino: aggiungi nella revisione gli articoli non rilevati, con suggerimenti, unità ed emoji.<br>• Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera.<br>• Un'icona natalizia fino al 29 dicembre.<br>• Piccole correzioni e miglioramenti. |
 
 ---
 
@@ -441,7 +441,7 @@ The full English description is above. The other five languages need the descrip
 5. **Check the pages are live:** open the privacy, terms, support and delete-account links from a phone.
 6. **Android:** rebuild with `npm run prebuild:prod`, then confirm the permission list with `bundletool` as shown above.
 
-## TestFlight checklist for 1.2.1
+## TestFlight checklist for 1.2.2
 
 Use a real phone and the TestFlight build, with the functions, rules and hosting already deployed to production.
 
@@ -466,3 +466,6 @@ Use a real phone and the TestFlight build, with the functions, rules and hosting
 19. **Feedback:** Settings → Send feedback. Send one with and one without the contact switch, and check both appear in the Firebase console under `feedback` (with the email only on the first).
 20. **Update banner:** the `syncStoreVersions` function fills `config/app` by itself. To test, force-run it in Cloud Scheduler, or temporarily set `latestVersionIos` to a version above the installed one in Firestore `config/app`: the banner shows on the List tab, Later hides it, and Settings shows "Update available". The function will put the real store version back (it only raises values, so lower the test value by deleting the field).
 21. **Rate Shopzyy:** the Settings row opens the App Store review page.
+22. **Receipt review, add an item:** scan a receipt, type an item that is not on the receipt or the list (for example "2 kg rice, milk") in the Add an item row, and confirm. It appears as a bought item. Type one that matches a list item and check it ticks that item off.
+23. **Android keyboard:** on an Android phone the add bar, the sign-in fields and the sheets (feedback, item editor, trip total) all stay visible above the keyboard.
+24. **Christmas icon:** open the app between 1 and 29 December. The home-screen icon changes to the Santa-hat basket (iOS shows its own "You have changed the icon" notice). On the first open after 29 December it changes back. A phone that never opens the app keeps the icon it had.

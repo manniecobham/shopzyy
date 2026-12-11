@@ -4,6 +4,7 @@ import { useRef, useState as useStateLocal, type ComponentRef, type ReactNode } 
 import { InlineLoading } from './LogoAnimation';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { KeyboardInset } from './KeyboardInset';
 import { NativeMenu } from './NativeMenu';
 import { FormRow, FormSection, TextButton } from './ui';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
@@ -26,9 +27,11 @@ export function Sheet({ visible, title, onCancel, onSave, saveTitle = tr('Save')
               : onSave ? <BarButton title={saveTitle} onPress={onSave} disabled={saveDisabled} prominent /> : null}
           </View>
         </View>
-        {scroll ? (
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 40 }}>{children}</ScrollView>
-        ) : children}
+        <KeyboardInset>
+          {scroll ? (
+            <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 40 }}>{children}</ScrollView>
+          ) : children}
+        </KeyboardInset>
         <InlineLoading visible={busy !== null} message={busy ?? undefined} />
       </SafeAreaView>
     </Modal>

@@ -1,4 +1,4 @@
-import { matchReceipt } from '../src/logic/receiptMatch';
+import { matchReceipt, matchTyped } from '../src/logic/receiptMatch';
 import { parseAmount, parseReceipt } from '../src/logic/receiptParser';
 
 describe('parseAmount', () => {
@@ -118,5 +118,22 @@ describe('rowsFromFragments', () => {
       { name: 'Bio H-Milch 3,8%', quantity: 2, price: 2.18 },
       { name: 'Cont.Lebkuchen', quantity: 1, price: 1.59 },
     ]);
+  });
+});
+
+describe('matchTyped', () => {
+  const list = [{ id: '1', name: 'Semi skimmed milk' }, { id: '2', name: 'Milk chocolate' }, { id: '3', name: 'Eggs' }];
+  test('a short typed name finds the fuller list item', () => {
+    expect(matchTyped('eggs', list)).toBe('3');
+    expect(matchTyped('skimmed milk', list)).toBe('1');
+    expect(matchTyped('chocolate', list)).toBe('2');
+  });
+  test('a fuller typed name finds the shorter list item', () => {
+    expect(matchTyped('semi skimmed milk 1l', [{ id: '9', name: 'Milk' }])).toBe('9');
+  });
+  test('prefers the closest match and ignores unrelated items', () => {
+    expect(matchTyped('milk', list)).toBe('2');
+    expect(matchTyped('bread', list)).toBeNull();
+    expect(matchTyped('', list)).toBeNull();
   });
 });

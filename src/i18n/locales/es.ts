@@ -509,5 +509,7 @@ const es: Record<string, string> = {
   "What would you like to tell us?": "¿Qué te gustaría contarnos?",
   "You can contact me at my account email": "Puedes contactarme en el correo de mi cuenta",
   "Your feedback was sent. We read every message.": "Tu comentario se ha enviado. Leemos todos los mensajes.",
+  "Add an item": "Añadir un artículo",
+  "Something you bought that isn't listed above? Add it here. It ticks off a matching list item, or is saved as a new bought item.": "¿Compraste algo que no aparece arriba? Añádelo aquí. Marca un artículo de la lista que coincida o se guarda como artículo comprado nuevo.",
 };
 export default es;

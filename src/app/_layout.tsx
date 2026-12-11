@@ -11,6 +11,8 @@ import { SplashView } from '../features/shared/SplashView';
 import { TourOverlay } from '../features/onboarding/TourOverlay';
 import { RuntimeProvider, useAccount, useAppState, useStoreVersion } from '../runtime/RuntimeProvider';
 import { AppLog } from '../services/AppLog';
+import { applySeasonalIcon } from '../services/SeasonalIcon';
+import { isDemo } from '../demo/demo';
 import { AppNotice } from '../services/UserFacingError';
 import { useTheme } from '../theme/theme';
 
@@ -52,6 +54,8 @@ function Shell() {
   const [animationDone, setAnimationDone] = useState(false);
   useEffect(() => { const id = setTimeout(() => setAnimationDone(true), 3500); return () => clearTimeout(id); }, []);
   const showsSplash = !animationDone || !runtime.ready || account.phase === 'loading';
+
+  useEffect(() => { if (!showsSplash && !isDemo) void applySeasonalIcon(); }, [showsSplash]);
 
   useEffect(() => {
     const n = AppNotice.current;
