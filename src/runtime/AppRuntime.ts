@@ -21,6 +21,7 @@ import { isDemo, seedDemo } from '../demo/demo';
 import { AppConfigService, appVersion } from '../services/AppConfig';
 import { deleteDoc, doc, getFirestore, setDoc } from '@react-native-firebase/firestore';
 import { callFunction } from '../services/callable';
+import { WHATS_NEW_VERSION } from '../features/onboarding/whatsNew';
 import { StorageKeys } from '../services/AppPreferences';
 import { getInstallReferrerAsync } from 'expo-application';
 import { extractInviteCode } from '../lib/inviteCode';
@@ -218,6 +219,17 @@ export class AppRuntime extends Observable {
 
   completeTour(): void {
     this.prefs.setBool(StorageKeys.hasSeenTour, true);
+    this.prefs.setString(StorageKeys.whatsNewSeen, WHATS_NEW_VERSION);
+    this.changed();
+  }
+
+  // People who have already seen the tour get the new-in-this-release pages once per release.
+  get whatsNewPending(): boolean {
+    return !isDemo && this.prefs.getBool(StorageKeys.hasSeenTour, false) && this.prefs.getString(StorageKeys.whatsNewSeen) !== WHATS_NEW_VERSION;
+  }
+
+  completeWhatsNew(): void {
+    this.prefs.setString(StorageKeys.whatsNewSeen, WHATS_NEW_VERSION);
     this.changed();
   }
 

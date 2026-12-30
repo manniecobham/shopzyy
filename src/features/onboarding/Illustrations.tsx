@@ -170,6 +170,24 @@ export function TripScene({ active }: { active: boolean }) {
   );
 }
 
+export function InsightsScene({ active }: { active: boolean }) {
+  const t = useTheme();
+  const p = useCycle(active, 5000);
+  const bars = [60, 95, 75, 125, 100];
+  return (
+    <Stage p={p}>
+      <View style={{ gap: 16, alignItems: 'center' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, height: 130 }}>
+          {bars.map((h, i) => (
+            <Animated.View key={i} style={[{ width: 30, height: h, borderRadius: 8, backgroundColor: i === 3 ? t.accent : t.accent + '77' }, appear(p, 0.05 + i * 0.08, 0.16 + i * 0.08, 24)]} />
+          ))}
+        </View>
+        <Pill label={tr('Food health')} trailing="82" dot="#34C759" style={appear(p, 0.5, 0.62)} />
+      </View>
+    </Stage>
+  );
+}
+
 export function TipsScene({ active }: { active: boolean }) {
   const t = useTheme();
   const p = useCycle(active, 5000);
@@ -177,6 +195,7 @@ export function TipsScene({ active }: { active: boolean }) {
     ['hand.draw', tr('Swipe a row to remove it')],
     ['arrow.uturn.backward', tr('Shake your phone to undo')],
     ['person.badge.plus', tr('Invite people from the Household tab')],
+    ['face.smiling', tr('Pick any emoji as your avatar')],
   ];
   return (
     <Stage p={p}>

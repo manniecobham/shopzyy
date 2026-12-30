@@ -60,6 +60,7 @@ const ICONS = {
   'trash': 'delete',
   'wifi.slash': 'wifi_off',
   'square.and.arrow.up': 'share',
+  'face.smiling': 'mood',
   'xmark': 'close',
 } as const;
 
