@@ -1,7 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Modal, Pressable, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BarChart, Donut, ScoreRing } from '../../components/charts/Charts';
 import { Glyph } from '../../components/Glyph';
@@ -16,7 +15,11 @@ import { useRuntime, useStoreVersion } from '../../runtime/RuntimeProvider';
 const monthShort = (m: number) => new Date(2023, m, 1).toLocaleDateString(locale(), { month: 'narrow' });
 const monthLong = (m: number) => new Date(2023, m, 1).toLocaleDateString(locale(), { month: 'long' });
 
-export function RecapScreen({ household, year }: { household: Household; year: number }) {
+export function RecapModal({ household, year, onClose }: { household: Household; year: number; onClose: () => void }) {
+  return <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}><Recap household={household} year={year} onClose={onClose} /></Modal>;
+}
+
+function Recap({ household, year, onClose }: { household: Household; year: number; onClose: () => void }) {
   const runtime = useRuntime();
   useStoreVersion();
   const { store } = runtime;
@@ -35,7 +38,7 @@ export function RecapScreen({ household, year }: { household: Household; year: n
       <LinearGradient colors={['#1E9E68', '#0B5A3A']} style={[s.fill, s.center, { paddingTop: insets.top }]}>
         <Text style={s.big}>{t('Not enough shopping yet')}</Text>
         <Text style={s.body}>{t('Your recap appears once there is a little more shopping history for {year}.', { year })}</Text>
-        <Pressable onPress={() => router.back()} style={s.pill}><Text style={s.pillText}>{t('Close')}</Text></Pressable>
+        <Pressable onPress={() => onClose()} style={s.pill}><Text style={s.pillText}>{t('Close')}</Text></Pressable>
       </LinearGradient>
     );
   }
@@ -157,7 +160,7 @@ export function RecapScreen({ household, year }: { household: Household; year: n
       <View style={[s.dots, { top: insets.top + 14 }]} pointerEvents="none">
         {slides.map((_, i) => <View key={i} style={[s.dot, { opacity: i === page ? 1 : 0.35 }]} />)}
       </View>
-      <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('Close')} style={[s.close, { top: insets.top + 26 }]}>
+      <Pressable onPress={() => onClose()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('Close')} style={[s.close, { top: insets.top + 26 }]}>
         <Glyph name="xmark" size={18} color="#fff" />
       </Pressable>
     </View>

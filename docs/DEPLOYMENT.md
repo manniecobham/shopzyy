@@ -163,7 +163,7 @@ Command-line alternative: after the one-time setup, add a release signing config
 
 ### Insights screen
 
-The Insights screen (Household tab → Insights, `src/features/insights/`) draws charts with `react-native-svg`, a native module, so run `npm run prebuild:prod` after pulling it. The numbers come from `src/logic/insights.ts` and the food health score from `src/logic/foodHealth.ts`. The header menu filters by period, year or month. The year recap (`src/features/insights/RecapScreen.tsx`, Household → Year recap) is a swipeable story for the latest year with at least 5 purchases, with a share button. Foods are sorted by name keywords first and category second, in English only, so other-language item names fall back to their category.
+The Insights screen (Household tab → Insights, a sheet, `src/features/insights/`) draws charts with `react-native-svg`, a native module, so run `npm run prebuild:prod` after pulling it. The numbers come from `src/logic/insights.ts` and the food health score from `src/logic/foodHealth.ts`. The header menu filters by period, year or month. The year recap (`src/features/insights/RecapScreen.tsx`, Household → Year recap) is a swipeable story for the latest year with at least 5 purchases, with a share button. Foods are sorted by name keywords first and category second, in English only, so other-language item names fall back to their category.
 
 ### New Year splash
 

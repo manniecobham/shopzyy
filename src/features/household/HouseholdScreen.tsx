@@ -1,7 +1,6 @@
 import { Glyph, type SymbolName } from '../../components/Glyph';
 import { t, tn } from '../../i18n';
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
 import { MIN_RECAP_PURCHASES } from '../../logic/yearRecap';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
@@ -19,6 +18,8 @@ import type { Household } from '../../models/entities';
 import { useAccount, useRuntime, useStoreVersion } from '../../runtime/RuntimeProvider';
 import { UserFacingError } from '../../services/UserFacingError';
 import { useTheme } from '../../theme/theme';
+import { InsightsSheet } from '../insights/InsightsScreen';
+import { RecapModal } from '../insights/RecapScreen';
 import { SettingsSheet } from '../shared/SettingsSheet';
 import { CustomOptionsSheet } from './CustomOptionsSheet';
 import { HouseholdBackground, householdDisplayName } from './HouseholdBackground';
@@ -56,6 +57,8 @@ export function HouseholdScreen({ household }: { household: Household }) {
   const [pendingPhoto, setPendingPhoto] = useState<string | null>(null);
   const [options, setOptions] = useState(false);
   const [settings, setSettings] = useState(false);
+  const [insightsOpen, setInsightsOpen] = useState(false);
+  const [recapOpen, setRecapOpen] = useState(false);
   const [removalError, setRemovalError] = useState<string | null>(null);
   const [inviting, setInviting] = useState(false);
   const [preparingPhoto, setPreparingPhoto] = useState(false);
@@ -187,13 +190,13 @@ export function HouseholdScreen({ household }: { household: Household }) {
         </FormSection>
 
         <FormSection footer={t('Charts, trends and a food health report for your household.')}>
-          <FormRow last={!recapYear} onPress={() => router.push('/household/insights')}>
+          <FormRow last={!recapYear} onPress={() => setInsightsOpen(true)}>
             <Glyph name="chart.pie" size={20} color={th.accent} style={{ marginRight: 12 }} />
             <Text style={{ fontSize: 17, color: th.label, flex: 1 }}>{t('Insights')}</Text>
             <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
           </FormRow>
           {recapYear ? (
-            <FormRow last onPress={() => router.push({ pathname: '/household/recap', params: { year: String(recapYear) } })}>
+            <FormRow last onPress={() => setRecapOpen(true)}>
               <Glyph name="gift" size={20} color={th.accent} style={{ marginRight: 12 }} />
               <Text style={{ fontSize: 17, color: th.label, flex: 1 }}>{t('Year recap {year}', { year: recapYear })}</Text>
               <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
@@ -236,6 +239,8 @@ export function HouseholdScreen({ household }: { household: Household }) {
       <InlineLoading visible={preparingPhoto || inviting || makingQr} message={preparingPhoto ? t('Preparing photo…') : t('Creating invite…')} />
       {options ? <CustomOptionsSheet householdID={household.id} onClose={() => setOptions(false)} /> : null}
       {settings ? <SettingsSheet onClose={() => setSettings(false)} /> : null}
+      {insightsOpen ? <InsightsSheet household={household} onClose={() => setInsightsOpen(false)} /> : null}
+      {recapOpen && recapYear ? <RecapModal household={household} year={recapYear} onClose={() => setRecapOpen(false)} /> : null}
       {qr ? <InviteQRSheet name={name} code={qr} link={inviteLink(linkHost, qr)} onClose={() => setQr(null)} /> : null}
       {inviteOpen ? <InviteSheet onPick={pickInvite} onClose={() => setInviteOpen(false)} /> : null}
       {backgroundOpen ? <BackgroundSheet household={household} onChoosePhoto={pickPhoto} onClose={() => setBackgroundOpen(false)} /> : null}

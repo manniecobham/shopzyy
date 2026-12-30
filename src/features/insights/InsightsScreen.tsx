@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { BarChart, Donut, HBar, ScoreRing, StackedBar } from '../../components/charts/Charts';
 import { Glyph } from '../../components/Glyph';
-import { ScreenOptions, useEmptyStateInset } from '../../components/NativeHeader';
+import { NativeMenu } from '../../components/NativeMenu';
+import { Sheet } from '../../components/Sheet';
 import { FormSection, MemberBadge } from '../../components/ui';
 import { locale, t, tn } from '../../i18n';
 import { formatCurrency, householdCurrency } from '../../lib/format';
@@ -29,9 +30,8 @@ function selPeriod(x: Selection, now: Date): InsightPeriod | InsightRange {
   return { start: r.start, end: r.end > now ? now : r.end };
 }
 
-export function InsightsScreen({ household }: { household: Household }) {
+export function InsightsSheet({ household, onClose }: { household: Household; onClose: () => void }) {
   const th = useTheme();
-  const emptyInset = useEmptyStateInset();
   const runtime = useRuntime();
   useStoreVersion();
   const { store } = runtime;
@@ -49,17 +49,26 @@ export function InsightsScreen({ household }: { household: Household }) {
   );
   const empty = store.purchasesIn(household.id).length === 0;
 
+  const sections = [
+    INSIGHT_PERIODS.map((p) => ({ title: insightPeriodTitle(p), checked: selKey(sel) === `d${p}`, onPress: () => setSel({ kind: 'days', days: p }) })),
+    ...(years.length > 0 ? [years.map((y) => ({ title: String(y), checked: selKey(sel) === `y${y}`, onPress: () => setSel({ kind: 'year', year: y }) }))] : []),
+    ...(months.length > 0 ? [months.map((m) => ({ title: selTitle({ kind: 'month', ...m }), checked: selKey(sel) === `m${m.year}-${m.month}`, onPress: () => setSel({ kind: 'month', ...m }) }))] : []),
+  ];
+
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: th.groupedBackground }} contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ flexGrow: 1, paddingBottom: empty ? emptyInset : 40 }}>
-      <ScreenOptions largeTitle title={t('Insights')}
-        menu={{
-          icon: sel.kind === 'days' && sel.days === 30 ? 'line.3.horizontal.decrease.circle' : 'line.3.horizontal.decrease.circle.fill', label: t('Period'), title: t('Period'),
-          groups: [
-            { title: t('Period'), items: INSIGHT_PERIODS.map((p) => ({ title: insightPeriodTitle(p), checked: selKey(sel) === `d${p}`, onPress: () => setSel({ kind: 'days', days: p }) })) },
-            ...(years.length > 0 ? [{ title: t('Year'), items: years.map((y) => ({ title: String(y), checked: selKey(sel) === `y${y}`, onPress: () => setSel({ kind: 'year', year: y }) })) }] : []),
-            ...(months.length > 0 ? [{ title: t('Month'), items: months.map((m) => ({ title: selTitle({ kind: 'month', ...m }), checked: selKey(sel) === `m${m.year}-${m.month}`, onPress: () => setSel({ kind: 'month', ...m }) })) }] : []),
-          ],
-        }} />
+    <Sheet visible title={t('Insights')} onCancel={onClose} doneTitle={t('Done')} scroll={false}>
+    <ScrollView style={{ flex: 1, backgroundColor: th.groupedBackground }} contentContainerStyle={{ flexGrow: 1, paddingBottom: 40 }}>
+      {!empty ? (
+        <View style={s.filterRow}>
+          <NativeMenu label={t('Period')} sections={sections}>
+            <View style={[s.filter, { backgroundColor: th.cell }]}>
+              <Glyph name="line.3.horizontal.decrease.circle" size={18} color={th.accent} />
+              <Text style={{ fontSize: 15, fontWeight: '600', color: th.label }}>{selTitle(sel)}</Text>
+              <Glyph name="chevron.up.chevron.down" size={13} color={th.secondaryLabel} />
+            </View>
+          </NativeMenu>
+        </View>
+      ) : null}
       {empty ? (
         <View style={s.empty}>
           <Glyph name="chart.pie" size={44} color={th.secondaryLabel} />
@@ -75,6 +84,7 @@ export function InsightsScreen({ household }: { household: Household }) {
         <Report data={data} label={selTitle(sel)} household={household} />
       )}
     </ScrollView>
+    </Sheet>
   );
 }
 
@@ -256,6 +266,8 @@ function Tile({ title, value, d, invert }: { title: string; value: string; d?: D
 }
 
 const s = StyleSheet.create({
+  filterRow: { paddingHorizontal: 16, paddingTop: 12, alignItems: 'flex-start' },
+  filter: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 9, borderRadius: 20 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 40 },
   pad: { padding: 18 },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
