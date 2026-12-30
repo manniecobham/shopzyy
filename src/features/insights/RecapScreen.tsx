@@ -16,7 +16,7 @@ const monthShort = (m: number) => new Date(2023, m, 1).toLocaleDateString(locale
 const monthLong = (m: number) => new Date(2023, m, 1).toLocaleDateString(locale(), { month: 'long' });
 
 export function RecapModal({ year, onClose }: { year: number; onClose: () => void }) {
-  return <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}><Recap year={year} onClose={onClose} /></Modal>;
+  return <Modal visible animationType="slide" presentationStyle="fullScreen" statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}><Recap year={year} onClose={onClose} /></Modal>;
 }
 
 export function useRecapYear(): number | null {

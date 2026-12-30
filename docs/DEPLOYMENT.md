@@ -26,8 +26,16 @@ Things to know:
    - `version` (for example `1.1.2`) is the number people see. A new release needs a new one. A version that is already approved cannot take another upload.
    - `ios.buildNumber` must be higher than the last upload for that version.
    - `android.versionCode` must be higher than any code ever uploaded to Play, even to a draft. If a bundle was uploaded, raise the number again.
-5. Deploy the server **first** (section 2) when the app calls anything new.
-6. Read `store-assets/store-listing.md` and update the release notes and the demo account.
+5. Run `npm run prebuild:prod`, then check the generated projects really are production. All four must show the production project and host:
+   ```
+   grep -A1 PROJECT_ID ios/Shopzyy/GoogleService-Info.plist     # shopzyy-19bc2
+   grep project_id android/app/google-services.json             # shopzyy-19bc2
+   grep applinks ios/Shopzyy/Shopzyy.entitlements               # shopzyy.manniedev.com
+   grep android:host android/app/src/main/AndroidManifest.xml   # shopzyy.manniedev.com
+   ```
+   `.env` must not contain `EXPO_PUBLIC_DEMO=1` (it stops the production prebuild, and a dev prebuild gives the development Firebase project and links). Keep demo and preview flags commented out.
+6. Deploy the server **first** (section 2) when the app calls anything new.
+7. Read `store-assets/store-listing.md` and update the release notes and the demo account.
 
 ## 2. Server: Firebase (rules, functions, hosting)
 
@@ -195,6 +203,8 @@ From 00:00 on 1 January to 23:59 on 31 January (the phone's local time) the spla
 | Play: hardware feature declarations restrict availability | The `screen.portrait` feature must be optional. It comes from `plugins/withOptionalPortrait.js`. Check the manifest after a prebuild |
 | `SYSTEM_ALERT_WINDOW` in the bundle | It is in `blockedPermissions` in `app.config.ts`. After a prebuild confirm the manifest removes it |
 | App says "Sign in again" when joining or leaving | A function is blocked at Cloud Run. Run `npm run check:functions` and apply the Cloud Run fix in section 2 |
+| `npm run prebuild:prod` stops with "EXPO_PUBLIC_DEMO=1 is not allowed" | `.env` has `EXPO_PUBLIC_DEMO=1`. Comment it out and run the prebuild again |
+| The app talks to the development Firebase project, or invite links use `shopzyy-8e62c.web.app` | The native projects came from a development prebuild. Run the checks in section 1 step 5, then `npm run prebuild:prod` |
 | Prebuild reset my Xcode team or versions | Expected. Reselect the team and recheck Version and Build in Xcode |
 | Android Gradle plugin or Protocol Buffers upgrade pop-ups | Ignore them. Upgrading can break the build |
 

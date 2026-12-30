@@ -33,7 +33,7 @@ Everything App Store Connect and Google Play Console ask for, in the order they 
 
 ### iOS (Xcode, no EAS)
 
-1. In `app.config.ts`, check `version` and `ios.buildNumber`. Every upload needs a build number higher than the last one for the same version. App Store Connect refuses a version that is already approved, so a new release needs a new version (1.2.2 is the current one; 1.2.2 is already live in the App Store).
+1. In `app.config.ts`, check `version` and `ios.buildNumber`. Every upload needs a build number higher than the last one for the same version. App Store Connect refuses a version that is already approved, so a new release needs a new version (1.2.2 is this release; 1.2.1 is the version live in the App Store).
 2. `ios/` is generated from `app.config.ts`. Run `npm run prebuild:prod` before archiving so it carries version 1.2.2 and build 17 and the production Firebase files. It resets signing, so reselect your team under Signing & Capabilities afterwards, and check General shows Version 1.2.2 and Build 17.
 3. Open `ios/Shopzyy.xcworkspace`. Destination: **Any iOS Device (arm64)**. Signing: Automatically manage signing, with your team.
 4. **Product → Clean Build Folder**, then **Product → Archive**.
@@ -126,6 +126,11 @@ KNOW WHO'S GETTING WHAT
 • Note who an item is for: a member of the household, or anyone else, like "the kids" or "Grandma".
 • Group your list by aisle, room, who it's assigned to or who it's for, and drag the sections into the order you shop in.
 
+SEE WHERE IT ALL GOES
+• Insights shows charts of what your household buys, when you shop, who shops and what it costs, by week, month or year.
+• A household food health report scores your shopping from fruit and veg to treats, with simple tips. It is a guide, not medical advice.
+• Smart takeaways spot trends, like spending up or down, and when the next shop is likely due.
+
 SEE WHAT HAPPENED
 • When someone goes shopping, everyone else gets one tidy summary, such as "Ada went shopping · 6 items · €42.30", instead of a ping for every item.
 • The Activity feed shows who bought what and when, day by day, with the trip totals. Ticked something off by mistake? Swipe to undo, or just shake your phone.
@@ -149,10 +154,11 @@ Made by MannieDev.
 #### What's New (4000 limit)
 
 ```
-• Receipt scan: add items the scan missed right in the review, with suggestions, units and emoji.
+• New Insights in the Household tab: charts, spending trends and a household food health report.
+• Pick any emoji as your avatar, with skin tones, hair styles and professions.
+• Receipt scan: add items the scan missed right in the review.
+• Send feedback and see update alerts from inside the app.
 • Android: the add bar and text fields now stay above the keyboard.
-• A festive Christmas icon until 29 December.
-• Smaller fixes and polish.
 ```
 
 ### App Review information
@@ -362,12 +368,12 @@ App Store "What's New" and Google Play "Release notes" (Play allows 500 characte
 
 | Language | Text |
 |---|---|
-| English | • Receipt scan: add items the scan missed right in the review, with suggestions, units and emoji.<br>• Android: the add bar and text fields now stay above the keyboard.<br>• A festive Christmas icon until 29 December.<br>• Smaller fixes and polish. |
-| Español | • Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó, con sugerencias, unidades y emojis.<br>• Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado.<br>• Un icono navideño hasta el 29 de diciembre.<br>• Pequeñas correcciones y mejoras. |
-| Français | • Scan de ticket : ajoutez dans la vérification les articles non détectés, avec suggestions, unités et emojis.<br>• Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier.<br>• Une icône de Noël jusqu'au 29 décembre.<br>• Petits correctifs et améliorations. |
-| Nederlands | • Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste, met suggesties, eenheden en emoji.<br>• Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord.<br>• Een kerstachtig icoon tot 29 december.<br>• Kleine verbeteringen en afwerking. |
-| Deutsch | • Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat, mit Vorschlägen, Einheiten und Emojis.<br>• Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur.<br>• Ein weihnachtliches Symbol bis zum 29. Dezember.<br>• Kleine Korrekturen und Feinschliff. |
-| Italiano | • Scansione scontrino: aggiungi nella revisione gli articoli non rilevati, con suggerimenti, unità ed emoji.<br>• Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera.<br>• Un'icona natalizia fino al 29 dicembre.<br>• Piccole correzioni e miglioramenti. |
+| English | • New Insights in the Household tab: charts, spending trends and a household food health report.<br>• Pick any emoji as your avatar, with skin tones, hair styles and professions.<br>• Receipt scan: add items the scan missed right in the review.<br>• Send feedback and see update alerts from inside the app.<br>• Android: the add bar and text fields now stay above the keyboard. |
+| Español | • Nuevo Análisis en la pestaña Hogar: gráficos, tendencias de gasto y un informe de salud alimentaria del hogar.<br>• Elige cualquier emoji como avatar, con tonos de piel, peinados y profesiones.<br>• Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó.<br>• Envía comentarios y recibe avisos de actualización desde la app.<br>• Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado. |
+| Français | • Nouvelles Analyses dans l'onglet Foyer : graphiques, tendances de dépenses et bilan de santé alimentaire du foyer.<br>• Choisissez n'importe quel émoji comme avatar, avec teintes de peau, coiffures et métiers.<br>• Scan de ticket : ajoutez dans la vérification les articles non détectés.<br>• Envoyez vos remarques et recevez les alertes de mise à jour dans l'app.<br>• Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier. |
+| Nederlands | • Nieuw: Inzichten in het tabblad Huishouden met grafieken, uitgaventrends en een voedingsgezondheidsrapport.<br>• Kies elke emoji als avatar, met huidskleuren, kapsels en beroepen.<br>• Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste.<br>• Stuur feedback en zie updatemeldingen in de app.<br>• Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord. |
+| Deutsch | • Neu: Auswertung im Tab Haushalt mit Diagrammen, Ausgabentrends und einem Ernährungsbericht.<br>• Wähle ein beliebiges Emoji als Avatar, mit Hauttönen, Frisuren und Berufen.<br>• Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat.<br>• Sende Feedback und sieh Update-Hinweise direkt in der App.<br>• Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur. |
+| Italiano | • Nuove Analisi nella scheda Casa: grafici, andamento della spesa e un rapporto sulla salute alimentare.<br>• Scegli qualsiasi emoji come avatar, con tonalità di pelle, acconciature e professioni.<br>• Scansione scontrino: aggiungi nella revisione gli articoli non rilevati.<br>• Invia feedback e ricevi gli avvisi di aggiornamento nell'app.<br>• Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera. |
 
 ### Google Play release notes, ready to paste
 
@@ -375,45 +381,51 @@ Play needs each language between its own tag. Paste this whole block into the re
 
 ```
 <en-US>
-• Receipt scan: add items the scan missed right in the review, with suggestions, units and emoji.
+• New Insights in the Household tab: charts, spending trends and a household food health report.
+• Pick any emoji as your avatar, with skin tones, hair styles and professions.
+• Receipt scan: add items the scan missed right in the review.
+• Send feedback and see update alerts from inside the app.
 • Android: the add bar and text fields now stay above the keyboard.
-• A festive Christmas icon until 29 December.
-• Smaller fixes and polish.
 </en-US>
 
 <es-ES>
-• Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó, con sugerencias, unidades y emojis.
+• Nuevo Análisis en la pestaña Hogar: gráficos, tendencias de gasto y un informe de salud alimentaria del hogar.
+• Elige cualquier emoji como avatar, con tonos de piel, peinados y profesiones.
+• Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó.
+• Envía comentarios y recibe avisos de actualización desde la app.
 • Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado.
-• Un icono navideño hasta el 29 de diciembre.
-• Pequeñas correcciones y mejoras.
 </es-ES>
 
 <fr-FR>
-• Scan de ticket : ajoutez dans la vérification les articles non détectés, avec suggestions, unités et emojis.
+• Nouvelles Analyses dans l'onglet Foyer : graphiques, tendances de dépenses et bilan de santé alimentaire du foyer.
+• Choisissez n'importe quel émoji comme avatar, avec teintes de peau, coiffures et métiers.
+• Scan de ticket : ajoutez dans la vérification les articles non détectés.
+• Envoyez vos remarques et recevez les alertes de mise à jour dans l'app.
 • Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier.
-• Une icône de Noël jusqu'au 29 décembre.
-• Petits correctifs et améliorations.
 </fr-FR>
 
 <nl-NL>
-• Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste, met suggesties, eenheden en emoji.
+• Nieuw: Inzichten in het tabblad Huishouden met grafieken, uitgaventrends en een voedingsgezondheidsrapport.
+• Kies elke emoji als avatar, met huidskleuren, kapsels en beroepen.
+• Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste.
+• Stuur feedback en zie updatemeldingen in de app.
 • Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord.
-• Een kerstachtig icoon tot 29 december.
-• Kleine verbeteringen en afwerking.
 </nl-NL>
 
 <de-DE>
-• Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat, mit Vorschlägen, Einheiten und Emojis.
+• Neu: Auswertung im Tab Haushalt mit Diagrammen, Ausgabentrends und einem Ernährungsbericht.
+• Wähle ein beliebiges Emoji als Avatar, mit Hauttönen, Frisuren und Berufen.
+• Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat.
+• Sende Feedback und sieh Update-Hinweise direkt in der App.
 • Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur.
-• Ein weihnachtliches Symbol bis zum 29. Dezember.
-• Kleine Korrekturen und Feinschliff.
 </de-DE>
 
 <it-IT>
-• Scansione scontrino: aggiungi nella revisione gli articoli non rilevati, con suggerimenti, unità ed emoji.
+• Nuove Analisi nella scheda Casa: grafici, andamento della spesa e un rapporto sulla salute alimentare.
+• Scegli qualsiasi emoji come avatar, con tonalità di pelle, acconciature e professioni.
+• Scansione scontrino: aggiungi nella revisione gli articoli non rilevati.
+• Invia feedback e ricevi gli avvisi di aggiornamento nell'app.
 • Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera.
-• Un'icona natalizia fino al 29 dicembre.
-• Piccole correzioni e miglioramenti.
 </it-IT>
 ```
 
@@ -469,3 +481,7 @@ Use a real phone and the TestFlight build, with the functions, rules and hosting
 22. **Receipt review, add an item:** scan a receipt, type an item that is not on the receipt or the list (for example "2 kg rice, milk") in the Add an item row, and confirm. It appears as a bought item. Type one that matches a list item and check it ticks that item off.
 23. **Android keyboard:** on an Android phone the add bar, the sign-in fields and the sheets (feedback, item editor, trip total) all stay visible above the keyboard.
 24. **Christmas icon:** open the app between 1 and 29 December. The home-screen icon changes to the Santa-hat basket (iOS shows its own "You have changed the icon" notice). On the first open after 29 December it changes back. A phone that never opens the app keeps the icon it had.
+25. **Insights:** Household → Insights opens as a sheet. Check the food health card, the charts, and that the period, year and month menu changes the numbers. With an empty household it shows "No insights yet".
+26. **What's new:** after updating from 1.2.1 the "What's new in Shopzyy" pages show once, never together with the welcome tour. A fresh install shows only the welcome tour (with its Insights page), then no "What's new".
+27. **Seasonal extras (1 January to 30 January):** the splash shows fireworks and "Happy New Year 2027" for at least 5 seconds. From 25 November to 30 January a banner and Settings row open "Your year recap", which is personal to the signed-in user. The banner disappears once it has been opened and closed. Test early by setting the phone date, then set it back.
+28. **Android:** Insights, the recap and What's new look right with the system bars (gesture and 3-button navigation), dark mode, and the back button closes them.
