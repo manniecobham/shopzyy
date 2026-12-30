@@ -1,4 +1,4 @@
-# Shopzyy: store listing for 1.2.2
+# Shopzyy: store listing for 1.2.3
 
 Everything App Store Connect and Google Play Console ask for, in the order they ask for it. Copy each value into its field. Items in **[square brackets]** are for you to fill in.
 
@@ -6,8 +6,8 @@ Everything App Store Connect and Google Play Console ask for, in the order they 
 
 | | iOS | Android |
 |---|---|---|
-| Version | 1.2.2 | 1.2.2 |
-| Build | 17 | versionCode **15** (1.2.1 used 14, set in `app.config.ts`) |
+| Version | 1.2.3 | 1.2.3 |
+| Build | 18 | versionCode **16** (1.2.2 used 15, set in `app.config.ts`) |
 | Bundle / package | `com.manniedev-team.shopzy` | `com.manniedevteam.shopzyy` |
 | Minimum OS | iOS 16.4 | Android 7.0 (API 24), as set by the project |
 | Price | Free, no in-app purchases | Free, no in-app purchases |
@@ -33,8 +33,8 @@ Everything App Store Connect and Google Play Console ask for, in the order they 
 
 ### iOS (Xcode, no EAS)
 
-1. In `app.config.ts`, check `version` and `ios.buildNumber`. Every upload needs a build number higher than the last one for the same version. App Store Connect refuses a version that is already approved, so a new release needs a new version (1.2.2 is this release; 1.2.1 is the version live in the App Store).
-2. `ios/` is generated from `app.config.ts`. Run `npm run prebuild:prod` before archiving so it carries version 1.2.2 and build 17 and the production Firebase files. It resets signing, so reselect your team under Signing & Capabilities afterwards, and check General shows Version 1.2.2 and Build 17.
+1. In `app.config.ts`, check `version` and `ios.buildNumber`. Every upload needs a build number higher than the last one for the same version. App Store Connect refuses a version that is already approved, so a new release needs a new version (1.2.3 is this release; 1.2.2 is the version live in the App Store).
+2. `ios/` is generated from `app.config.ts`. Run `npm run prebuild:prod` before archiving so it carries version 1.2.3 and build 18 and the production Firebase files. It resets signing, so reselect your team under Signing & Capabilities afterwards, and check General shows Version 1.2.3 and Build 18.
 3. Open `ios/Shopzyy.xcworkspace`. Destination: **Any iOS Device (arm64)**. Signing: Automatically manage signing, with your team.
 4. **Product → Clean Build Folder**, then **Product → Archive**.
 5. **Distribute App → App Store Connect → Upload**. Warnings about missing debug symbols for React and Expo frameworks are harmless.
@@ -82,7 +82,7 @@ Terms of use say users must be 18 or older. That is a legal term, separate from 
 
 Answer **None / No** to every content question: cartoon or realistic violence, sexual content or nudity, profanity, horror, alcohol, tobacco or drugs, gambling, medical information, mature or suggestive themes, contests, and unrestricted web access. For user-generated content, select the answer that applies to private sharing only: lists are shared only with people the user invites, nothing is public, and there is no chat.
 
-### Version information (1.2.2)
+### Version information (1.2.3)
 
 | Field | Value | Limit |
 |---|---|---|
@@ -354,7 +354,7 @@ bundletool dump manifest --bundle=app-release.aab | grep uses-permission
 
 | Field | Value |
 |---|---|
-| Release name | 1.2.2 |
+| Release name | 1.2.3 |
 | Countries | All, or your chosen list |
 | Pricing | Free |
 
@@ -453,7 +453,7 @@ The full English description is above. The other five languages need the descrip
 5. **Check the pages are live:** open the privacy, terms, support and delete-account links from a phone.
 6. **Android:** rebuild with `npm run prebuild:prod`, then confirm the permission list with `bundletool` as shown above.
 
-## TestFlight checklist for 1.2.2
+## TestFlight checklist for 1.2.3
 
 Use a real phone and the TestFlight build, with the functions, rules and hosting already deployed to production.
 
@@ -482,6 +482,6 @@ Use a real phone and the TestFlight build, with the functions, rules and hosting
 23. **Android keyboard:** on an Android phone the add bar, the sign-in fields and the sheets (feedback, item editor, trip total) all stay visible above the keyboard.
 24. **Christmas icon:** open the app between 1 and 29 December. The home-screen icon changes to the Santa-hat basket (iOS shows its own "You have changed the icon" notice). On the first open after 29 December it changes back. A phone that never opens the app keeps the icon it had.
 25. **Insights:** Household → Insights opens as a sheet. Check the food health card, the charts, and that the period, year and month menu changes the numbers. With an empty household it shows "No insights yet".
-26. **What's new:** after updating from 1.2.1 the "What's new in Shopzyy" pages show once, never together with the welcome tour. A fresh install shows only the welcome tour (with its Insights page), then no "What's new".
+26. **What's new:** after updating from 1.2.2 the "What's new in Shopzyy" pages show once, never together with the welcome tour. A fresh install shows only the welcome tour (with its Insights page), then no "What's new".
 27. **Seasonal extras (1 January to 30 January):** the splash shows fireworks and "Happy New Year 2027" for at least 5 seconds. From 25 November to 30 January a banner and Settings row open "Your year recap", which is personal to the signed-in user. The banner disappears once it has been opened and closed. Test early by setting the phone date, then set it back.
 28. **Android:** Insights, the recap and What's new look right with the system bars (gesture and 3-button navigation), dark mode, and the back button closes them.
