@@ -19,6 +19,7 @@ import { isDemo } from '../../demo/demo';
 import { Brand, useTheme } from '../../theme/theme';
 import { DiagnosticsSheet } from './DiagnosticsSheet';
 import { EditProfileSheet } from './EditProfileSheet';
+import { RecapModal, useRecapYear } from '../insights/RecapScreen';
 import { FeedbackSheet } from './FeedbackSheet';
 
 type Page = 'main' | 'notifications' | 'data' | 'legal';
@@ -45,6 +46,8 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
   const [members, setMembers] = useState(prefs.getBool(StorageKeys.notifyMembers, true));
   const [denied, setDenied] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [recapOpen, setRecapOpen] = useState(false);
+  const recapYear = useRecapYear();
   const [diagnostics, setDiagnostics] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [tour, setTour] = useState(false);
@@ -134,7 +137,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
       {page === 'main' ? (
         <>
           <FormSection first footer={t("Your account is your Shopzyy identity. Households you're in show the profile you set here.")}>
-            <FormRow last onPress={() => setEditing(true)} disabled={!account.profile} style={{ gap: 12 }}>
+            <FormRow last={recapYear === null} onPress={() => setEditing(true)} disabled={!account.profile} style={{ gap: 12 }}>
               {account.profile ? <MemberBadge emoji={account.profile.emoji} colorHex={account.profile.colorHex} size={40} /> : null}
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 17, color: th.label }}>{account.profile?.name ?? t('Your profile')}</Text>
@@ -142,6 +145,13 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
               </View>
               <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
             </FormRow>
+            {recapYear !== null ? (
+              <FormRow last onPress={() => setRecapOpen(true)}>
+                <Text style={{ fontSize: 17, marginRight: 12 }}>🎉</Text>
+                <Text style={{ fontSize: 17, color: th.label, flex: 1 }}>{t('Your {year} recap', { year: recapYear })}</Text>
+                <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
+              </FormRow>
+            ) : null}
           </FormSection>
 
           <FormSection footer={t("Shopzyy follows your phone's language. You can change it for Shopzyy only in your phone's settings.")}>
@@ -256,6 +266,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
       ) : null}
       {feedback ? <FeedbackSheet onClose={() => setFeedback(false)} /> : null}
       {editing ? <EditProfileSheet onClose={() => setEditing(false)} /> : null}
+      {recapOpen && recapYear !== null ? <RecapModal year={recapYear} onClose={() => { prefs.setString(StorageKeys.recapSeenYear, String(recapYear)); setRecapOpen(false); }} /> : null}
       {diagnostics ? <DiagnosticsSheet onClose={() => setDiagnostics(false)} /> : null}
     </Sheet>
   );

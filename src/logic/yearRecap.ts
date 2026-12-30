@@ -14,6 +14,7 @@ export interface Recap {
   shoppingDays: number;
   longestStreak: number;
   persona: Persona;
+  shareOfHousehold: number | null;
 }
 
 export const MIN_RECAP_PURCHASES = 5;
@@ -39,12 +40,15 @@ function persona(data: InsightsData): Persona {
   return { emoji: '📝', title: t('The Planner'), blurb: t('Organised, steady and rarely caught short.') };
 }
 
-export function computeRecap(args: { purchases: PurchaseRecord[]; totals: TripTotal[]; members: HouseholdMember[]; householdID: string; defaultCurrency: string; year: number; now?: Date }): Recap | null {
+export function computeRecap(args: { everyone?: PurchaseRecord[]; purchases: PurchaseRecord[]; totals: TripTotal[]; members: HouseholdMember[]; householdID: string; defaultCurrency: string; year: number; now?: Date }): Recap | null {
   const { start, end } = yearRange(args.year);
   const inYear = args.purchases.filter((p) => p.purchasedAt >= start && p.purchasedAt <= end);
   if (inYear.length < MIN_RECAP_PURCHASES) return null;
   const now = args.now ?? new Date();
   const data = computeInsights({ ...args, period: { start, end: now < end ? now : end }, now });
+
+  const others = (args.everyone ?? []).filter((p) => p.purchasedAt >= start && p.purchasedAt <= end).length;
+  const shareOfHousehold = others > inYear.length ? inYear.length / others : null;
 
   const monthItems = Array(12).fill(0) as number[];
   for (const p of inYear) monthItems[p.purchasedAt.getMonth()] += 1;
@@ -59,13 +63,13 @@ export function computeRecap(args: { purchases: PurchaseRecord[]; totals: TripTo
 
   return {
     year: args.year, data, monthItems, busiestMonth: maxMonth > 0 ? monthItems.indexOf(maxMonth) : null,
-    biggestTrip: biggest, shoppingDays: dayKeys.length, longestStreak: streak, persona: persona(data),
+    biggestTrip: biggest, shoppingDays: dayKeys.length, longestStreak: streak, persona: persona(data), shareOfHousehold,
   };
 }
 
-export function recapShareText(r: Recap, household: string, currency: (n: number) => string): string {
+export function recapShareText(r: Recap, currency: (n: number) => string): string {
   const lines = [
-    t('{household}: our {year} in shopping', { household, year: r.year }),
+    t('My {year} in shopping', { year: r.year }),
     `🛒 ${t('{items} items on {trips} trips', { items: r.data.items.value, trips: r.data.trips.value })}`,
   ];
   if (r.data.spend) lines.push(`💰 ${t('Spent {amount}', { amount: currency(r.data.spend.value) })}`);

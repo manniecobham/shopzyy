@@ -1,7 +1,6 @@
 import { Glyph, type SymbolName } from '../../components/Glyph';
 import { t, tn } from '../../i18n';
 import Constants from 'expo-constants';
-import { MIN_RECAP_PURCHASES } from '../../logic/yearRecap';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useMemo, useState } from 'react';
@@ -19,7 +18,6 @@ import { useAccount, useRuntime, useStoreVersion } from '../../runtime/RuntimePr
 import { UserFacingError } from '../../services/UserFacingError';
 import { useTheme } from '../../theme/theme';
 import { InsightsSheet } from '../insights/InsightsScreen';
-import { RecapModal } from '../insights/RecapScreen';
 import { SettingsSheet } from '../shared/SettingsSheet';
 import { CustomOptionsSheet } from './CustomOptionsSheet';
 import { HouseholdBackground, householdDisplayName } from './HouseholdBackground';
@@ -39,12 +37,6 @@ export function HouseholdScreen({ household }: { household: Household }) {
   const account = useAccount();
   const service = runtime.households;
   const members = runtime.store.membersOf(household.id);
-  const recapYear = useMemo(() => {
-    const byYear = new Map<number, number>();
-    for (const p of runtime.store.purchasesIn(household.id)) byYear.set(p.purchasedAt.getFullYear(), (byYear.get(p.purchasedAt.getFullYear()) ?? 0) + 1);
-    return [...byYear.entries()].filter(([, n]) => n >= MIN_RECAP_PURCHASES).map(([y]) => y).sort((a, b) => b - a)[0] ?? null;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [household.id, runtime.store.version]);
   const storeVersion = useStoreVersion();
   const purchaseCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -58,7 +50,6 @@ export function HouseholdScreen({ household }: { household: Household }) {
   const [options, setOptions] = useState(false);
   const [settings, setSettings] = useState(false);
   const [insightsOpen, setInsightsOpen] = useState(false);
-  const [recapOpen, setRecapOpen] = useState(false);
   const [removalError, setRemovalError] = useState<string | null>(null);
   const [inviting, setInviting] = useState(false);
   const [preparingPhoto, setPreparingPhoto] = useState(false);
@@ -190,18 +181,11 @@ export function HouseholdScreen({ household }: { household: Household }) {
         </FormSection>
 
         <FormSection footer={t('Charts, trends and a food health report for your household.')}>
-          <FormRow last={!recapYear} onPress={() => setInsightsOpen(true)}>
+          <FormRow last onPress={() => setInsightsOpen(true)}>
             <Glyph name="chart.pie" size={20} color={th.accent} style={{ marginRight: 12 }} />
             <Text style={{ fontSize: 17, color: th.label, flex: 1 }}>{t('Insights')}</Text>
             <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
           </FormRow>
-          {recapYear ? (
-            <FormRow last onPress={() => setRecapOpen(true)}>
-              <Glyph name="gift" size={20} color={th.accent} style={{ marginRight: 12 }} />
-              <Text style={{ fontSize: 17, color: th.label, flex: 1 }}>{t('Year recap {year}', { year: recapYear })}</Text>
-              <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
-            </FormRow>
-          ) : null}
         </FormSection>
 
         <FormSection footer={t('Add your own categories and rooms. You can also create them while editing an item.')}>
@@ -240,7 +224,6 @@ export function HouseholdScreen({ household }: { household: Household }) {
       {options ? <CustomOptionsSheet householdID={household.id} onClose={() => setOptions(false)} /> : null}
       {settings ? <SettingsSheet onClose={() => setSettings(false)} /> : null}
       {insightsOpen ? <InsightsSheet household={household} onClose={() => setInsightsOpen(false)} /> : null}
-      {recapOpen && recapYear ? <RecapModal household={household} year={recapYear} onClose={() => setRecapOpen(false)} /> : null}
       {qr ? <InviteQRSheet name={name} code={qr} link={inviteLink(linkHost, qr)} onClose={() => setQr(null)} /> : null}
       {inviteOpen ? <InviteSheet onPick={pickInvite} onClose={() => setInviteOpen(false)} /> : null}
       {backgroundOpen ? <BackgroundSheet household={household} onChoosePhoto={pickPhoto} onClose={() => setBackgroundOpen(false)} /> : null}

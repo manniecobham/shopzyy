@@ -79,7 +79,8 @@ export function computeInsights(args: {
 }): InsightsData {
   const now = args.now ?? new Date();
   const { period } = args;
-  const trips = groupActivityTrips(args.purchases, args.totals, args.householdID);
+  const households = [...new Set(args.purchases.map((p) => p.householdID))];
+  const trips = (households.length > 0 ? households : [args.householdID]).flatMap((h) => groupActivityTrips(args.purchases.filter((p) => p.householdID === h), args.totals, h));
   const earliest = args.purchases.reduce((min, p) => Math.min(min, p.purchasedAt.getTime()), now.getTime());
   const range = typeof period === 'object' ? period : null;
   const days = typeof period === 'number' ? period : 0;

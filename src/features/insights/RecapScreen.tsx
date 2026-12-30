@@ -8,30 +8,49 @@ import { MemberBadge } from '../../components/ui';
 import { locale, t, tn } from '../../i18n';
 import { formatCurrency, householdCurrency } from '../../lib/format';
 import { healthLevelTitle } from '../../logic/foodHealth';
-import { computeRecap, recapShareText } from '../../logic/yearRecap';
-import type { Household } from '../../models/entities';
-import { useRuntime, useStoreVersion } from '../../runtime/RuntimeProvider';
+import { MIN_RECAP_PURCHASES, computeRecap, recapShareText } from '../../logic/yearRecap';
+import { recapYear } from '../../lib/recapWindow';
+import { useAccount, useRuntime, useStoreVersion } from '../../runtime/RuntimeProvider';
 
 const monthShort = (m: number) => new Date(2023, m, 1).toLocaleDateString(locale(), { month: 'narrow' });
 const monthLong = (m: number) => new Date(2023, m, 1).toLocaleDateString(locale(), { month: 'long' });
 
-export function RecapModal({ household, year, onClose }: { household: Household; year: number; onClose: () => void }) {
-  return <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}><Recap household={household} year={year} onClose={onClose} /></Modal>;
+export function RecapModal({ year, onClose }: { year: number; onClose: () => void }) {
+  return <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}><Recap year={year} onClose={onClose} /></Modal>;
 }
 
-function Recap({ household, year, onClose }: { household: Household; year: number; onClose: () => void }) {
+export function useRecapYear(): number | null {
+  const { store } = useRuntime();
+  const account = useAccount();
+  useStoreVersion();
+  const year = recapYear(new Date());
+  if (year === null || !account.userRecordName) return null;
+  const count = store.allPurchases().filter((p) => p.member?.userRecordName === account.userRecordName && p.purchasedAt.getFullYear() === year).length;
+  return count >= MIN_RECAP_PURCHASES ? year : null;
+}
+
+function Recap({ year, onClose }: { year: number; onClose: () => void }) {
   const runtime = useRuntime();
+  const account = useAccount();
   useStoreVersion();
   const { store } = runtime;
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [page, setPage] = useState(0);
-  const purchases = store.purchasesIn(household.id);
+  const me = account.userRecordName;
+  const home = runtime.currentHousehold;
+  const everyone = store.allPurchases();
+  const mine = everyone.filter((p) => p.member?.userRecordName === me);
+  const myHouseholds = new Set(mine.map((p) => p.householdID));
   const recap = useMemo(
-    () => computeRecap({ purchases, totals: store.tripTotalsIn(household.id), members: store.membersOf(household.id), householdID: household.id, defaultCurrency: householdCurrency(household.currencyCode), year }),
+    () => computeRecap({
+      purchases: mine, everyone: everyone.filter((p) => myHouseholds.has(p.householdID)), totals: store.allTripTotals(), members: [], householdID: home?.id ?? '',
+      defaultCurrency: householdCurrency(home?.currencyCode ?? ''), year,
+    }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [purchases.length, household.id, household.currencyCode, year, store.version],
+    [everyone.length, me, year, store.version],
   );
+  const name = account.profile?.name ?? '';
 
   if (!recap) {
     return (
@@ -44,13 +63,13 @@ function Recap({ household, year, onClose }: { household: Household; year: numbe
   }
 
   const d = recap.data;
-  const money = (n: number) => formatCurrency(n, d.spend?.currency ?? householdCurrency(household.currencyCode));
+  const money = (n: number) => formatCurrency(n, d.spend?.currency ?? householdCurrency(home?.currencyCode ?? ''));
   const slides: { colors: [string, string]; node: ReactNode }[] = [];
 
   slides.push({ colors: ['#1E9E68', '#0B5A3A'], node: (
     <>
       <Text style={s.emoji}>🎉</Text>
-      <Text style={s.kicker}>{household.name}</Text>
+      <Text style={s.kicker}>{name}</Text>
       <Text style={s.huge}>{String(year)}</Text>
       <Text style={s.big}>{t('Your year in shopping')}</Text>
       <Text style={s.body}>{t('Swipe to see how it went.')}</Text>
@@ -101,14 +120,12 @@ function Recap({ household, year, onClose }: { household: Household; year: numbe
       </>
     ) });
   }
-  if (d.members.length > 1) {
+  if (recap.shareOfHousehold !== null) {
     slides.push({ colors: ['#30B0C7', '#0B3C5D'], node: (
       <>
-        <Text style={s.kicker}>{t('Top shopper')}</Text>
-        <MemberBadge emoji={d.members[0].emoji} colorHex={d.members[0].colorHex} size={96} />
-        <Text style={[s.big, { marginTop: 12 }]}>{d.members[0].name}</Text>
-        <Text style={s.body}>{t('{pct}% of everything bought', { pct: Math.round(d.members[0].share * 100) })}</Text>
-        <View style={s.list}>{d.members.slice(1, 4).map((m) => <Text key={m.id} style={s.body}>{`${m.emoji} ${m.name}  ·  ${tn('{n} item', '{n} items', m.items)}`}</Text>)}</View>
+        <MemberBadge emoji={account.profile?.emoji} colorHex={account.profile?.colorHex} size={96} />
+        <Text style={[s.huge, { marginTop: 12 }]}>{`${Math.round(recap.shareOfHousehold * 100)}%`}</Text>
+        <Text style={s.big}>{t("of your household's shopping was you")}</Text>
       </>
     ) });
   }
@@ -139,7 +156,7 @@ function Recap({ household, year, onClose }: { household: Household; year: numbe
       <Text style={s.emoji}>{recap.persona.emoji}</Text>
       <Text style={s.big}>{recap.persona.title}</Text>
       <Text style={s.body}>{recap.persona.blurb}</Text>
-      <Pressable style={s.pill} onPress={() => void Share.share({ message: recapShareText(recap, household.name, money) })}>
+      <Pressable style={s.pill} onPress={() => void Share.share({ message: recapShareText(recap, money) })}>
         <Glyph name="square.and.arrow.up" size={18} color="#fff" style={{ marginRight: 8 }} />
         <Text style={s.pillText}>{t('Share my recap')}</Text>
       </Pressable>

@@ -16,6 +16,7 @@ import type { GroceryItem, Household } from '../../models/entities';
 import { itemHistory, purchaseItemName, purchaseMemberName, purchaseQuantityText } from '../../models/itemOps';
 import { KeyboardInset } from '../../components/KeyboardInset';
 import { UpdateBanner } from '../shared/UpdateBanner';
+import { RecapBanner } from '../insights/RecapBanner';
 import { shouldAskForReview } from '../../lib/reviewPrompt';
 import { askForReview } from '../../services/rateApp';
 import { useAccount, useAppState, useStoreVersion } from '../../runtime/RuntimeProvider';
@@ -211,6 +212,7 @@ export function ShoppingListScreen({ household }: { household: Household }) {
             contentContainerStyle={{ paddingBottom: 16 }}
             ListHeaderComponent={<>
               <UpdateBanner />
+              <RecapBanner />
               <SyncStatusView />
               {runningLow.length > 0 ? (
                 <View>

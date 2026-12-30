@@ -119,3 +119,16 @@ describe('date ranges and year recap', () => {
     expect(recap.persona.title.length).toBeGreaterThan(0);
   });
 });
+
+describe('recap window', () => {
+  const { recapYear } = jest.requireActual('../src/lib/recapWindow');
+  test('on show from 25 November to 30 January', () => {
+    expect(recapYear(new Date(2026, 10, 24))).toBeNull();
+    expect(recapYear(new Date(2026, 10, 25))).toBe(2026);
+    expect(recapYear(new Date(2026, 11, 31, 23, 59))).toBe(2026);
+    expect(recapYear(new Date(2027, 0, 1))).toBe(2026);
+    expect(recapYear(new Date(2027, 0, 30, 23, 59))).toBe(2026);
+    expect(recapYear(new Date(2027, 0, 31))).toBeNull();
+    expect(recapYear(new Date(2027, 6, 1))).toBeNull();
+  });
+});
