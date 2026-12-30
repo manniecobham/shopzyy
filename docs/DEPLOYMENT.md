@@ -77,7 +77,7 @@ Edit this document in the Firebase console (Firestore → `config` → `app`). T
 **Latest versions are automatic.** The scheduled function `syncStoreVersions` reads the live version from the App Store (Apple's public lookup) and from Google Play (production track, fully rolled-out releases only, so a 20% rollout does not trigger the banner) and writes them to `config/app`. It creates the document if it is missing and never lowers a value.
 - iOS needs nothing else.
 - Android needs a one-time setup: Play Console → **Users and permissions** → **Invite new users** → the Cloud Run service account of your functions (Google Cloud Console → Cloud Run → any function → **Security** tab shows it, usually `<project number>-compute@developer.gserviceaccount.com`). Give it access to the app with the permission to view app information and release status. Also enable the **Google Play Android Developer API** in Google Cloud Console → APIs & Services. Until then the log says "Google Play lookup failed" and only iOS is updated.
-- Name the Play release with the version number (for example `1.2.3` or the default `16 (1.2.3)`), because the function reads the version from the release name.
+- Name the Play release with the version number (for example `1.3.0` or the default `16 (1.3.0)`), because the function reads the version from the release name.
 - To check or run it now: Google Cloud Console → Cloud Scheduler → `firebase-schedule-syncStoreVersions-…` → **Force run**, then read the function's logs ("Store versions").
 
 Feedback sent from the app is saved in the `feedback` collection (Firestore → `feedback`). Only the server writes it, and only you can read it.
@@ -179,7 +179,7 @@ People who already use the app see a short "What's new" walkthrough once after u
 
 ### New Year splash
 
-From 00:00 on 1 January to 23:59 on 31 January (the phone's local time) the splash screen shows fireworks and "Happy New Year <year>". `src/lib/newYear.ts` holds the date window and `src/features/shared/Fireworks.tsx` the animation. It needs no native change, so it ships with any build from 1.2.3 onwards and switches itself off on 1 February. To preview it, start a development build with `EXPO_PUBLIC_FORCE_NEW_YEAR=1 npx expo start` (it has no effect in release builds).
+From 00:00 on 1 January to 23:59 on 31 January (the phone's local time) the splash screen shows fireworks and "Happy New Year <year>". `src/lib/newYear.ts` holds the date window and `src/features/shared/Fireworks.tsx` the animation. It needs no native change, so it ships with any build from 1.3.0 onwards and switches itself off on 1 February. To preview it, start a development build with `EXPO_PUBLIC_FORCE_NEW_YEAR=1 npx expo start` (it has no effect in release builds).
 
 ## 5. After release
 
