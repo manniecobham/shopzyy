@@ -102,3 +102,14 @@ describe('seasonal icon', () => {
     expect(wantedIcon(new Date(2026, 5, 12))).toBeNull();
   });
 });
+
+describe('new year splash window', () => {
+  const { isNewYearSeason } = jest.requireActual('../src/lib/newYear');
+  it('runs for all of January only', () => {
+    expect(isNewYearSeason(new Date(2026, 11, 31, 23, 59))).toBe(false);
+    expect(isNewYearSeason(new Date(2027, 0, 1, 0, 0))).toBe(true);
+    expect(isNewYearSeason(new Date(2027, 0, 31, 23, 59))).toBe(true);
+    expect(isNewYearSeason(new Date(2027, 1, 1))).toBe(false);
+    expect(isNewYearSeason(new Date(2027, 5, 2))).toBe(false);
+  });
+});

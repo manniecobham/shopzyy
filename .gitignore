@@ -95,3 +95,11 @@ credentials.json
 credentials/
 modules/*/android/build/
 modules/*/android/.gradle/
+
+# store screenshot generator output
+store-assets/screenshots/out/
+store-assets/screenshots/photos/*.png
+store-assets/screenshots/photos/*.jpg
+
+# local env flags
+.env

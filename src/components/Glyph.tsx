@@ -10,6 +10,7 @@ const ICONS = {
   'arrow.up.circle.fill': 'arrow_circle_up',
   'arrow.uturn.backward': 'undo',
   'bag': 'shopping_bag',
+  'chart.pie': 'pie_chart',
   'bubble.left': 'chat_bubble',
   'bell.badge': 'notifications',
   'cart': 'shopping_cart',
@@ -58,6 +59,7 @@ const ICONS = {
   'tag': 'sell',
   'trash': 'delete',
   'wifi.slash': 'wifi_off',
+  'square.and.arrow.up': 'share',
   'xmark': 'close',
 } as const;
 

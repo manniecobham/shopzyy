@@ -161,6 +161,14 @@ Command-line alternative: after the one-time setup, add a release signing config
 
 `src/services/SeasonalIcon.ts` switches the home-screen icon to the Christmas one (`assets/icon-christmas.png` for iOS, `assets/android-icon-christmas-foreground.png` for Android) from 1 to 29 December, and back to the normal icon afterwards. It runs when the app opens, so a phone changes the icon the next time the app is used. iOS shows its own notice when an icon changes. The icons are declared in the `expo-alternate-app-icons` entry in `app.config.ts`, so a prebuild is needed after changing them. To drop the feature, remove that plugin entry and the call in `src/app/_layout.tsx`.
 
+### Insights screen
+
+The Insights screen (Household tab → Insights, `src/features/insights/`) draws charts with `react-native-svg`, a native module, so run `npm run prebuild:prod` after pulling it. The numbers come from `src/logic/insights.ts` and the food health score from `src/logic/foodHealth.ts`. The header menu filters by period, year or month. The year recap (`src/features/insights/RecapScreen.tsx`, Household → Year recap) is a swipeable story for the latest year with at least 5 purchases, with a share button. Foods are sorted by name keywords first and category second, in English only, so other-language item names fall back to their category.
+
+### New Year splash
+
+From 00:00 on 1 January to 23:59 on 31 January (the phone's local time) the splash screen shows fireworks and "Happy New Year <year>". `src/lib/newYear.ts` holds the date window and `src/features/shared/Fireworks.tsx` the animation. It needs no native change, so it ships with any build from 1.2.2 onwards and switches itself off on 1 February. To preview it, start a development build with `EXPO_PUBLIC_FORCE_NEW_YEAR=1 npx expo start` (it has no effect in release builds).
+
 ## 5. After release
 
 - Install the store build on a real phone. Run the TestFlight checklist at the end of `store-listing.md`.

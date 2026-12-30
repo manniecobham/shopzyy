@@ -1,6 +1,8 @@
 import { Glyph, type SymbolName } from '../../components/Glyph';
 import { t, tn } from '../../i18n';
 import Constants from 'expo-constants';
+import { router } from 'expo-router';
+import { MIN_RECAP_PURCHASES } from '../../logic/yearRecap';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useMemo, useState } from 'react';
@@ -36,6 +38,12 @@ export function HouseholdScreen({ household }: { household: Household }) {
   const account = useAccount();
   const service = runtime.households;
   const members = runtime.store.membersOf(household.id);
+  const recapYear = useMemo(() => {
+    const byYear = new Map<number, number>();
+    for (const p of runtime.store.purchasesIn(household.id)) byYear.set(p.purchasedAt.getFullYear(), (byYear.get(p.purchasedAt.getFullYear()) ?? 0) + 1);
+    return [...byYear.entries()].filter(([, n]) => n >= MIN_RECAP_PURCHASES).map(([y]) => y).sort((a, b) => b - a)[0] ?? null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [household.id, runtime.store.version]);
   const storeVersion = useStoreVersion();
   const purchaseCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -176,6 +184,21 @@ export function HouseholdScreen({ household }: { household: Household }) {
             <Glyph name="person.badge.plus" size={20} color={th.accent} style={{ marginRight: 12 }} />
             <Text style={{ fontSize: 17, color: th.accent }}>{t('Invite people')}</Text>
           </FormRow>
+        </FormSection>
+
+        <FormSection footer={t('Charts, trends and a food health report for your household.')}>
+          <FormRow last={!recapYear} onPress={() => router.push('/household/insights')}>
+            <Glyph name="chart.pie" size={20} color={th.accent} style={{ marginRight: 12 }} />
+            <Text style={{ fontSize: 17, color: th.label, flex: 1 }}>{t('Insights')}</Text>
+            <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
+          </FormRow>
+          {recapYear ? (
+            <FormRow last onPress={() => router.push({ pathname: '/household/recap', params: { year: String(recapYear) } })}>
+              <Glyph name="gift" size={20} color={th.accent} style={{ marginRight: 12 }} />
+              <Text style={{ fontSize: 17, color: th.label, flex: 1 }}>{t('Year recap {year}', { year: recapYear })}</Text>
+              <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
+            </FormRow>
+          ) : null}
         </FormSection>
 
         <FormSection footer={t('Add your own categories and rooms. You can also create them while editing an item.')}>
