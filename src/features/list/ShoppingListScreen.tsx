@@ -3,9 +3,9 @@ import { t as tr } from '../../i18n';
 import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useShake } from '../../lib/useShake';
-import { Alert, Keyboard, KeyboardAvoidingView, Platform, SectionList, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LoadingOverlay } from '../../components/LogoAnimation';
+import { Alert, AppState, Keyboard, KeyboardAvoidingView, Platform, SectionList, StyleSheet, Text, View } from 'react-native';
+import { InlineLoading } from '../../components/LogoAnimation';
 import { ScreenOptions } from '../../components/NativeHeader';
 import { SuggestionEngine } from '../../logic/SuggestionEngine';
 import { ShoppingTrip } from '../../logic/ShoppingTrip';
@@ -14,6 +14,11 @@ import { continuesClosedTrip, totalMatchesTrip, tripSkipKey } from '../../logic/
 import { LIST_GROUPINGS, groupingIcon, groupingTitle } from '../../models/enums';
 import type { GroceryItem, Household } from '../../models/entities';
 import { itemHistory, purchaseItemName, purchaseMemberName, purchaseQuantityText } from '../../models/itemOps';
+import { KeyboardInset } from '../../components/KeyboardInset';
+import { UpdateBanner } from '../shared/UpdateBanner';
+import { RecapBanner } from '../insights/RecapBanner';
+import { shouldAskForReview } from '../../lib/reviewPrompt';
+import { askForReview } from '../../services/rateApp';
 import { useAccount, useAppState, useStoreVersion } from '../../runtime/RuntimeProvider';
 import type { ParsedReceipt } from '../../logic/receiptParser';
 import { importReceipt } from '../../services/receiptImport';
@@ -87,10 +92,19 @@ export function ShoppingListScreen({ household }: { household: Household }) {
     ]);
   };
 
+  const maybeAskForReview = () => {
+    const last = Number(prefs.getString(StorageKeys.reviewAskedAt)) || null;
+    const mine = store.purchasesIn(household.id).filter((p) => p.originDeviceID === prefs.deviceID).map((p) => p.purchasedAt);
+    if (!shouldAskForReview(mine, last, Date.now())) return;
+    prefs.setString(StorageKeys.reviewAskedAt, String(Date.now()));
+    setTimeout(() => void askForReview(), 2500);
+  };
+
   const tickOff = (item: GroceryItem, startsTrip = false) => {
     const name = item.name;
     const purchase = list.markBought(item, currentMember, new Date(), startsTrip);
     if (!purchase) return;
+    maybeAskForReview();
     record(tr('Ticked off {items}', { items: name }), () => {
       if (store.purchasesIn(household.id).some((p) => p.id === purchase.id)) list.undoPurchase(purchase);
     });
@@ -98,7 +112,7 @@ export function ShoppingListScreen({ household }: { household: Household }) {
 
   const scan = async (source: ReceiptSource) => {
     const result = await scanReceipt(source, () => setScanning(true)).finally(() => setScanning(false));
-    if ('receipt' in result) { setReceipt(result.receipt); return; }
+    if ('receipt' in result) { setTimeout(() => setReceipt(result.receipt), 450); return; }
     if ('cancelled' in result) return;
     const message = result.error === 'permission' ? tr('Allow camera access in Settings to scan receipts.')
       : result.error === 'unsupported' ? tr("Receipt scanning isn't available in this version of the app.")
@@ -117,14 +131,15 @@ export function ShoppingListScreen({ household }: { household: Household }) {
     if (prefs.getBool(StorageKeys.hasSeenReceiptIntro, false)) chooseSource(); else setIntro(true);
   };
 
-  const insets = useSafeAreaInsets();
   const [keyboardUp, setKeyboardUp] = useState(false);
   useEffect(() => {
     const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => setKeyboardUp(true));
     const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setKeyboardUp(false));
     return () => { show.remove(); hide.remove(); };
   }, []);
-  const tabBarClearance = keyboardUp || Platform.OS !== 'ios' ? 0 : isIOS26 ? 84 : 49 + insets.bottom;
+  // Before iOS 26 the bottom inset already includes the tab bar; the floating bar of iOS 26 does not, so it has a fixed height.
+  const insets = useSafeAreaInsets();
+  const tabBarClearance = keyboardUp || Platform.OS !== 'ios' ? 0 : isIOS26 ? 84 : insets.bottom;
 
   const catalog = store.itemsIn(household.id);
   const listItems = catalog.filter((i) => i.isOnList);
@@ -165,7 +180,9 @@ export function ShoppingListScreen({ household }: { household: Household }) {
     const delay = myLatestTrip.promptAt.getTime() - Date.now();
     if (delay <= 0) { setNow(new Date()); return; }
     const id = setTimeout(() => setNow(new Date()), delay + 1000);
-    return () => clearTimeout(id);
+    // Timers stop while the app is in the background, so check again when it comes back.
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') setNow(new Date()); });
+    return () => { clearTimeout(id); sub.remove(); };
   }, [myLatestTrip?.id, myLatestTrip?.purchases.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const skip = (key: string) => { SkippedTrips.insert(prefs, key); setSkippedKey(key); };
@@ -184,7 +201,8 @@ export function ShoppingListScreen({ household }: { household: Household }) {
         }} />
       <View style={{ flex: 1 }}>
         <ListBackdrop household={household} />
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <KeyboardInset>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" enabled={Platform.OS === 'ios'}>
           <SectionList
             sections={data}
             keyExtractor={(i) => i.id}
@@ -193,6 +211,8 @@ export function ShoppingListScreen({ household }: { household: Household }) {
             contentInsetAdjustmentBehavior="automatic"
             contentContainerStyle={{ paddingBottom: 16 }}
             ListHeaderComponent={<>
+              <UpdateBanner />
+              <RecapBanner />
               <SyncStatusView />
               {runningLow.length > 0 ? (
                 <View>
@@ -210,7 +230,7 @@ export function ShoppingListScreen({ household }: { household: Household }) {
             </>}
             renderSectionHeader={({ section }) => <ListSectionHeader title={section.title} count={section.items.length} collapsed={collapsed.has(section.title)} onToggle={() => toggleSection(section.title)} />}
             renderItem={({ item, index, section }) => (
-              <ItemRow item={item} first={index === 0} last={index === section.items.length - 1}
+              <ItemRow item={item} first={index === 0} last={index === section.items.length - 1} showCategory={household.groupingRaw !== 'category'}
                 onBought={() => requestTickOff(item)} onEdit={() => setEditing(item)} onRemove={() => list.removeFromList(item)} />
             )}
           />
@@ -221,6 +241,7 @@ export function ShoppingListScreen({ household }: { household: Household }) {
             <SmartAddBar catalog={catalog} onSubmit={addText} onScan={startScan} />
           </View>
         </KeyboardAvoidingView>
+        </KeyboardInset>
       </View>
 
       {editing ? <ItemEditorView item={editing} householdID={household.id} onClose={() => setEditing(null)} /> : null}
@@ -232,13 +253,15 @@ export function ShoppingListScreen({ household }: { household: Household }) {
           setTimeout(chooseSource, 450);
         }} />
       ) : null}
-      <LoadingOverlay visible={scanning} message={tr('Reading receipt…')} />
+      <InlineLoading visible={scanning} message={tr('Reading receipt…')} />
       {receipt ? (
-        <ReceiptReviewSheet receipt={receipt} household={household} listItems={listItems} onCancel={() => setReceipt(null)}
+        <ReceiptReviewSheet receipt={receipt} household={household} listItems={listItems} catalog={catalog} onCancel={() => setReceipt(null)}
           onConfirm={(r) => {
             setReceipt(null);
-            const done = importReceipt({ list, households, householdID: household.id, by: currentMember, ...r });
-            if (done.count > 0) record(tr('Scanned receipt'), done.undo);
+            setTimeout(() => {
+              const done = importReceipt({ list, households, householdID: household.id, by: currentMember, ...r });
+              if (done.count > 0) record(tr('Scanned receipt'), done.undo);
+            }, 450);
           }} />
       ) : null}
       {tripTarget ? <TripTotalSheet target={tripTarget} household={household} onSkip={() => skip(tripTarget.skipKey)} onClose={() => setTripTarget(null)} /> : null}

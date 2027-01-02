@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { KeyboardInset } from '../../components/KeyboardInset';
+import { useJoinHousehold } from '../household/useJoinHousehold';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LoadingOverlay } from '../../components/LogoAnimation';
@@ -12,16 +14,7 @@ export function HouseholdSetupView() {
   const account = useAccount();
   const runtime = useRuntime();
   const [name, setName] = useState('');
-  const [code, setCode] = useState('');
-  const [joining, setJoining] = useState(false);
-  const [joinError, setJoinError] = useState<string | null>(null);
-  // After a successful join the household still has to arrive; this screen goes away when it does.
-  const [arriving, setArriving] = useState(false);
-  useEffect(() => {
-    if (!arriving) return;
-    const id = setTimeout(() => setArriving(false), 10_000);
-    return () => clearTimeout(id);
-  }, [arriving]);
+  const join = useJoinHousehold();
 
   const create = () => {
     if (!account.userRecordName || !account.profile) return;
@@ -29,18 +22,10 @@ export function HouseholdSetupView() {
     runtime.selectHousehold(household.id);
   };
 
-  const join = async () => {
-    if (!code.trim()) return;
-    setJoining(true);
-    const error = await runtime.joinHousehold(code);
-    setJoinError(error);
-    setJoining(false);
-    if (!error) setArriving(true);
-  };
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.groupedBackground }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardInset>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" enabled={Platform.OS === 'ios'}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
           <Text style={[s.title, { color: t.label }]}>{account.profile?.name ? tr('Hi, {name}', { name: account.profile.name }) : tr('Hi there')}</Text>
 
@@ -53,19 +38,21 @@ export function HouseholdSetupView() {
           </FormSection>
 
           <FormSection header={tr("Joining someone else's?")}
-            footer={joinError ?? tr('Ask them for their invite code or link. Already in a household on another device? It appears here once it has synced.')}>
+            footer={join.error ?? tr('Ask them for their invite code or link. Already in a household on another device? It appears here once it has synced.')}>
             <FormRow>
               <TextInput style={[s.input, { color: t.label, letterSpacing: 2 }]} placeholder={tr('Invite code')} placeholderTextColor={t.tertiaryLabel}
-                value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false}
-                returnKeyType="join" onSubmitEditing={() => void join()} maxLength={8} />
+                value={join.code} onChangeText={join.setText} autoCapitalize="characters" autoCorrect={false}
+                returnKeyType="join" onSubmitEditing={() => void join.join()} />
             </FormRow>
+            {join.canPaste ? <FormRow><TextButton title={tr('Paste invite code')} onPress={() => void join.paste()} /></FormRow> : null}
             <FormRow last>
-              <TextButton title={joining ? tr('Joining…') : tr('Join household')} onPress={() => void join()} disabled={joining || code.trim().length === 0} />
+              <TextButton title={join.joining ? tr('Joining…') : tr('Join household')} onPress={() => void join.join()} disabled={join.joining || join.code.trim().length === 0} />
             </FormRow>
           </FormSection>
         </ScrollView>
       </KeyboardAvoidingView>
-      <LoadingOverlay visible={joining || arriving} message={tr('Joining household…')} />
+      </KeyboardInset>
+      <LoadingOverlay visible={join.joining || join.arriving} message={join.message} />
     </SafeAreaView>
   );
 }

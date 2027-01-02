@@ -9,6 +9,7 @@ import { Platform } from 'react-native';
 import { Observable } from '../lib/observable';
 import type { UserProfile } from '../models/entities';
 import { AppPreferences, StorageKeys } from './AppPreferences';
+import { WHATS_NEW_VERSION } from '../features/onboarding/whatsNew';
 import { AppLog } from './AppLog';
 import { demoIdentity, isDemo } from '../demo/demo';
 import { UserFacingError } from './UserFacingError';
@@ -55,6 +56,7 @@ export class AccountService extends Observable {
       this.userRecordName = demo.userKey;
       this.profile = demo.profile;
       this.prefs.setBool(StorageKeys.hasSeenWelcome, true);
+      this.prefs.setBool(StorageKeys.hasSeenTour, true);
       this.updatePhase();
       return;
     }
@@ -80,7 +82,10 @@ export class AccountService extends Observable {
   refresh(): void { this.updatePhase(); }
 
   completeWelcome(): void {
+    // The welcome pages are the tour, so a new install does not see it a second time.
     this.prefs.setBool(StorageKeys.hasSeenWelcome, true);
+    this.prefs.setBool(StorageKeys.hasSeenTour, true);
+    this.prefs.setString(StorageKeys.whatsNewSeen, WHATS_NEW_VERSION);
     this.updatePhase();
   }
 
@@ -210,7 +215,7 @@ export class AccountService extends Observable {
     this.profile = null;
     this.lastError = null;
     for (const key of [StorageKeys.profile, StorageKeys.currentHouseholdID, StorageKeys.announcedTrips, StorageKeys.skippedTrips,
-      StorageKeys.selectedTab, StorageKeys.hasSeenWelcome]) this.prefs.remove(key);
+      StorageKeys.selectedTab, StorageKeys.hasSeenWelcome, StorageKeys.hasSeenTour, StorageKeys.whatsNewSeen]) this.prefs.remove(key);
     this.updatePhase();
   }
 

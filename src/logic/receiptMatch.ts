@@ -43,3 +43,20 @@ export function matchReceipt(lines: ReceiptLine[], candidates: ListCandidate[]):
   }
   return result;
 }
+
+// For items the person types in the review: "milk" should find "Semi skimmed milk", and "semi skimmed milk 1l" should find "Milk".
+export function matchTyped(name: string, candidates: ListCandidate[]): string | null {
+  const typed = tokens(name);
+  if (typed.length === 0) return null;
+  let best: { id: string; score: number } | null = null;
+  for (const c of candidates) {
+    const list = tokens(c.name);
+    if (list.length === 0) continue;
+    const typedInList = typed.every((t) => list.some((l) => sameToken(t, l)));
+    const listInTyped = list.every((l) => typed.some((t) => sameToken(t, l)));
+    if (!typedInList && !listInTyped) continue;
+    const score = Math.min(typed.length, list.length) / Math.max(typed.length, list.length);
+    if (!best || score > best.score) best = { id: c.id, score };
+  }
+  return best?.id ?? null;
+}

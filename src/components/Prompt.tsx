@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { t as tr } from '../i18n';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTheme } from '../theme/theme';
+import { KeyboardInset } from './KeyboardInset';
 
 export function Prompt({ visible, title, message, placeholder, confirmTitle, onConfirm, onCancel }: {
   visible: boolean; title: string; message?: string; placeholder?: string; confirmTitle: string;
@@ -12,7 +13,8 @@ export function Prompt({ visible, title, message, placeholder, confirmTitle, onC
   useEffect(() => { if (visible) setText(''); }, [visible]);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <KeyboardAvoidingView style={s.wrap} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardInset>
+      <KeyboardAvoidingView style={s.wrap} behavior="padding" enabled={Platform.OS === 'ios'}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onCancel} />
         <View style={[s.box, { backgroundColor: t.cell }]}>
           <Text style={[s.title, { color: t.label }]}>{title}</Text>
@@ -25,6 +27,7 @@ export function Prompt({ visible, title, message, placeholder, confirmTitle, onC
           </View>
         </View>
       </KeyboardAvoidingView>
+      </KeyboardInset>
     </Modal>
   );
 }

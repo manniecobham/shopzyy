@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
 import type { ExpoConfig } from 'expo/config';
+import { existsSync, readFileSync } from 'node:fs';
 
 const PROD_FIREBASE_PROJECT = 'shopzyy-19bc2';
 
@@ -40,7 +40,7 @@ const config: ExpoConfig = {
   name: 'Shopzyy',
   slug: 'shopzyy',
   scheme: 'shopzyy',
-  version: '1.1.1',
+  version: '1.3.0',
   orientation: 'portrait',
   locales: { es: './locales/es.json', fr: './locales/fr.json', nl: './locales/nl.json', de: './locales/de.json', it: './locales/it.json' },
   icon: './assets/icon.png',
@@ -48,7 +48,7 @@ const config: ExpoConfig = {
   ios: {
     supportsTablet: false,
     bundleIdentifier: 'com.manniedev-team.shopzy',
-    buildNumber: '11',
+    buildNumber: '18',
     googleServicesFile: IOS_FIREBASE_FILE,
     infoPlist: {
       UIBackgroundModes: ['remote-notification'],
@@ -62,6 +62,7 @@ const config: ExpoConfig = {
   },
   android: {
     package: 'com.manniedevteam.shopzyy',
+    versionCode: 16,
     googleServicesFile: ANDROID_FIREBASE_FILE,
     adaptiveIcon: {
       backgroundColor: '#1D9D67',
@@ -76,6 +77,7 @@ const config: ExpoConfig = {
       'android.permission.RECORD_AUDIO',
       'android.permission.READ_EXTERNAL_STORAGE',
       'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.SYSTEM_ALERT_WINDOW',
     ],
     intentFilters: [{
       action: 'VIEW',
@@ -88,7 +90,9 @@ const config: ExpoConfig = {
     './plugins/withNotificationColorMerge',
     // Android: the iOS-only strings from `locales` above would fail the release lint check.
     './plugins/withAndroidLintTweaks',
+    './plugins/withOptionalPortrait',
     'expo-router',
+    'expo-web-browser',
     '@react-native-firebase/app',
     '@react-native-firebase/auth',
     '@react-native-google-signin/google-signin',
@@ -98,6 +102,11 @@ const config: ExpoConfig = {
     ['expo-sensors', { motionPermission: 'Shopzyy uses motion sensing so you can shake your phone to undo the last change to your list.' }],
     ['expo-image-picker', { microphonePermission: false, photosPermission: 'Choose a photo of a receipt to read on your device, or a picture for your household. Receipt photos are never saved or uploaded.', cameraPermission: 'Take a photo of a receipt to read it on your device. The photo is never saved or uploaded.' }],
     ['react-native-document-scanner-plugin', { cameraPermission: 'Take a photo of a receipt to read it on your device. The photo is never saved or uploaded.' }],
+    ['expo-alternate-app-icons', [{
+      name: 'Christmas',
+      ios: './assets/icon-christmas.png',
+      android: { foregroundImage: './assets/android-icon-christmas-foreground.png', backgroundColor: '#1D9D67' },
+    }]],
     ['expo-splash-screen', { backgroundColor: '#1E9E68', dark: { backgroundColor: '#1E9E68' } }],
     ['expo-localization', { supportedLocales: { ios: ['en', 'es', 'fr', 'nl', 'de', 'it'], android: ['en', 'es', 'fr', 'nl', 'de', 'it'] } }],
   ],
