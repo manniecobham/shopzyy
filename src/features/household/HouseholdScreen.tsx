@@ -17,6 +17,7 @@ import type { Household } from '../../models/entities';
 import { useAccount, useRuntime, useStoreVersion } from '../../runtime/RuntimeProvider';
 import { UserFacingError } from '../../services/UserFacingError';
 import { useTheme } from '../../theme/theme';
+import { InsightsSheet } from '../insights/InsightsScreen';
 import { SettingsSheet } from '../shared/SettingsSheet';
 import { CustomOptionsSheet } from './CustomOptionsSheet';
 import { HouseholdBackground, householdDisplayName } from './HouseholdBackground';
@@ -48,6 +49,7 @@ export function HouseholdScreen({ household }: { household: Household }) {
   const [pendingPhoto, setPendingPhoto] = useState<string | null>(null);
   const [options, setOptions] = useState(false);
   const [settings, setSettings] = useState(false);
+  const [insightsOpen, setInsightsOpen] = useState(false);
   const [removalError, setRemovalError] = useState<string | null>(null);
   const [inviting, setInviting] = useState(false);
   const [preparingPhoto, setPreparingPhoto] = useState(false);
@@ -178,6 +180,14 @@ export function HouseholdScreen({ household }: { household: Household }) {
           </FormRow>
         </FormSection>
 
+        <FormSection footer={t('Charts, trends and a food health report for your household.')}>
+          <FormRow last onPress={() => setInsightsOpen(true)}>
+            <Glyph name="chart.pie" size={20} color={th.accent} style={{ marginRight: 12 }} />
+            <Text style={{ fontSize: 17, color: th.label, flex: 1 }}>{t('Insights')}</Text>
+            <Glyph name="chevron.right" size={16} color={th.tertiaryLabel} />
+          </FormRow>
+        </FormSection>
+
         <FormSection footer={t('Add your own categories and rooms. You can also create them while editing an item.')}>
           <FormRow onPress={() => setBackgroundOpen(true)}>
             <Glyph name="photo" size={20} color={th.accent} style={{ marginRight: 12 }} />
@@ -213,6 +223,7 @@ export function HouseholdScreen({ household }: { household: Household }) {
       <InlineLoading visible={preparingPhoto || inviting || makingQr} message={preparingPhoto ? t('Preparing photo…') : t('Creating invite…')} />
       {options ? <CustomOptionsSheet householdID={household.id} onClose={() => setOptions(false)} /> : null}
       {settings ? <SettingsSheet onClose={() => setSettings(false)} /> : null}
+      {insightsOpen ? <InsightsSheet household={household} onClose={() => setInsightsOpen(false)} /> : null}
       {qr ? <InviteQRSheet name={name} code={qr} link={inviteLink(linkHost, qr)} onClose={() => setQr(null)} /> : null}
       {inviteOpen ? <InviteSheet onPick={pickInvite} onClose={() => setInviteOpen(false)} /> : null}
       {backgroundOpen ? <BackgroundSheet household={household} onChoosePhoto={pickPhoto} onClose={() => setBackgroundOpen(false)} /> : null}

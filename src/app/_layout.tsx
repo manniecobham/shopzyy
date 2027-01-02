@@ -7,10 +7,13 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProminentButton } from '../components/ui';
 import { MigrationView } from '../features/account/MigrationView';
 import { UpdateRequiredView } from '../features/shared/UpdateRequiredView';
+import { WhatsNewOverlay } from '../features/onboarding/WhatsNewOverlay';
 import { SplashView } from '../features/shared/SplashView';
 import { TourOverlay } from '../features/onboarding/TourOverlay';
 import { RuntimeProvider, useAccount, useAppState, useStoreVersion } from '../runtime/RuntimeProvider';
 import { AppLog } from '../services/AppLog';
+import { applySeasonalIcon } from '../services/SeasonalIcon';
+import { isDemo } from '../demo/demo';
 import { AppNotice } from '../services/UserFacingError';
 import { useTheme } from '../theme/theme';
 
@@ -53,6 +56,8 @@ function Shell() {
   useEffect(() => { const id = setTimeout(() => setAnimationDone(true), 3500); return () => clearTimeout(id); }, []);
   const showsSplash = !animationDone || !runtime.ready || account.phase === 'loading';
 
+  useEffect(() => { if (!showsSplash && !isDemo) void applySeasonalIcon(); }, [showsSplash]);
+
   useEffect(() => {
     const n = AppNotice.current;
     if (n) Alert.alert(n.title, n.detail, [{ text: tr('OK'), onPress: () => AppNotice.dismiss() }]);
@@ -60,6 +65,7 @@ function Shell() {
 
   const migrating = !!account.uid && (runtime.migration.state === 'running' || runtime.migration.state === 'failed');
   const showsTour = runtime.tourPending && account.phase === 'ready' && !showsSplash && !migrating;
+  const showsWhatsNew = runtime.whatsNewPending && !showsTour && account.phase === 'ready' && !showsSplash && !migrating && runtime.currentHousehold !== null;
   const inMain = runtime.ready && account.phase === 'ready' && runtime.currentHousehold !== null && !migrating;
 
   return (
@@ -71,6 +77,7 @@ function Shell() {
       </Stack>
       {migrating && !showsSplash ? <View style={StyleSheet.absoluteFill}><MigrationView /></View> : null}
       {showsTour ? <View style={StyleSheet.absoluteFill}><TourOverlay /></View> : null}
+      {showsWhatsNew ? <View style={StyleSheet.absoluteFill}><WhatsNewOverlay /></View> : null}
       {runtime.appConfig.updateRequired && !showsSplash ? <View style={StyleSheet.absoluteFill}><UpdateRequiredView /></View> : null}
       {showsSplash ? <SplashView onFinish={() => setAnimationDone(true)} /> : null}
     </View>

@@ -1,4 +1,4 @@
-# Shopzyy: store listing for 1.2.0
+# Shopzyy: store listing for 1.3.0
 
 Everything App Store Connect and Google Play Console ask for, in the order they ask for it. Copy each value into its field. Items in **[square brackets]** are for you to fill in.
 
@@ -6,8 +6,8 @@ Everything App Store Connect and Google Play Console ask for, in the order they 
 
 | | iOS | Android |
 |---|---|---|
-| Version | 1.2.0 | 1.2.0 |
-| Build | 14 | versionCode **13** (1.1.2 is live on Play with 12, set in `app.config.ts`) |
+| Version | 1.3.0 | 1.3.0 |
+| Build | 18 | versionCode **16** (1.2.2 used 15, set in `app.config.ts`) |
 | Bundle / package | `com.manniedev-team.shopzy` | `com.manniedevteam.shopzyy` |
 | Minimum OS | iOS 16.4 | Android 7.0 (API 24), as set by the project |
 | Price | Free, no in-app purchases | Free, no in-app purchases |
@@ -33,8 +33,8 @@ Everything App Store Connect and Google Play Console ask for, in the order they 
 
 ### iOS (Xcode, no EAS)
 
-1. In `app.config.ts`, check `version` and `ios.buildNumber`. Every upload needs a build number higher than the last one for the same version. App Store Connect refuses a version that is already approved, so a new release needs a new version (1.2.0 is the current one; 1.1.2 is already live in both stores).
-2. `ios/` is generated from `app.config.ts`. Run `npm run prebuild:prod` before archiving so it carries version 1.2.0 and build 14 and the production Firebase files. It resets signing, so reselect your team under Signing & Capabilities afterwards, and check General shows Version 1.1.2 and Build 13.
+1. In `app.config.ts`, check `version` and `ios.buildNumber`. Every upload needs a build number higher than the last one for the same version. App Store Connect refuses a version that is already approved, so a new release needs a new version (1.3.0 is this release; 1.2.2 is the version live in the App Store).
+2. `ios/` is generated from `app.config.ts`. Run `npm run prebuild:prod` before archiving so it carries version 1.3.0 and build 18 and the production Firebase files. It resets signing, so reselect your team under Signing & Capabilities afterwards, and check General shows Version 1.3.0 and Build 18.
 3. Open `ios/Shopzyy.xcworkspace`. Destination: **Any iOS Device (arm64)**. Signing: Automatically manage signing, with your team.
 4. **Product → Clean Build Folder**, then **Product → Archive**.
 5. **Distribute App → App Store Connect → Upload**. Warnings about missing debug symbols for React and Expo frameworks are harmless.
@@ -82,7 +82,7 @@ Terms of use say users must be 18 or older. That is a legal term, separate from 
 
 Answer **None / No** to every content question: cartoon or realistic violence, sexual content or nudity, profanity, horror, alcohol, tobacco or drugs, gambling, medical information, mature or suggestive themes, contests, and unrestricted web access. For user-generated content, select the answer that applies to private sharing only: lists are shared only with people the user invites, nothing is public, and there is no chat.
 
-### Version information (1.2.0)
+### Version information (1.3.0)
 
 | Field | Value | Limit |
 |---|---|---|
@@ -102,7 +102,7 @@ Shopzyy: hyping your shopping experience.
 Shopzyy is the shared shopping list for everyone you live with. Add something on your phone and it's on everyone's list straight away. Tick it off at the shop and the whole household knows it's sorted. No more double-buying milk, and no more "did anyone get the bread?"
 
 ONE LIST FOR THE WHOLE HOUSEHOLD
-• Invite family or housemates with a link or a code, from any app. They join in one tap.
+• Invite family or housemates with a link, a code or a QR code. They join in one tap.
 • Everyone sees the same list, history and settings on all their devices.
 • Belong to more than one household (home, the holiday house, the office) and switch in a tap.
 
@@ -126,14 +126,20 @@ KNOW WHO'S GETTING WHAT
 • Note who an item is for: a member of the household, or anyone else, like "the kids" or "Grandma".
 • Group your list by aisle, room, who it's assigned to or who it's for, and drag the sections into the order you shop in.
 
+SEE WHERE IT ALL GOES
+• Insights shows charts of what your household buys, when you shop, who shops and what it costs, by week, month or year.
+• A household food health report scores your shopping from fruit and veg to treats, with simple tips. It is a guide, not medical advice.
+• Smart takeaways spot trends, like spending up or down, and when the next shop is likely due.
+
 SEE WHAT HAPPENED
 • When someone goes shopping, everyone else gets one tidy summary, such as "Ada went shopping · 6 items · €42.30", instead of a ping for every item.
 • The Activity feed shows who bought what and when, day by day, with the trip totals. Ticked something off by mistake? Swipe to undo, or just shake your phone.
 
 MAKE IT YOURS
 • Choose a mood for your household (Sunny, Calm, Cozy, Fresh, Party or Night) or use your own photo.
-• Add your own categories and rooms, and pick a name, avatar and colour for yourself.
+• Add your own categories and rooms, and pick a name, a colour and any emoji as your avatar.
 • Available in English, Spanish, French, Dutch, German and Italian.
+• Tell us what you'd like to see: send feedback from Settings.
 
 PRIVATE BY DESIGN
 • Sign in with Apple, Google or email.
@@ -148,11 +154,11 @@ Made by MannieDev.
 #### What's New (4000 limit)
 
 ```
-• Invite with a QR code, and join a household with a code from anywhere in the app.
-• Household owners get a notification when someone joins.
-• A short animated tour shows new users what Shopzyy can do. Replay it in Settings.
-• Cleaner Settings and Household screens; legal pages open inside the app.
-• Fixes: people who leave a household now disappear from its member list, joining is more reliable, and the add bar sits correctly on older iPhones.
+• New Insights in the Household tab: charts, spending trends and a household food health report.
+• Pick any emoji as your avatar, with skin tones, hair styles and professions.
+• Receipt scan: add items the scan missed right in the review.
+• Send feedback and see update alerts from inside the app.
+• Android: the add bar and text fields now stay above the keyboard.
 ```
 
 ### App Review information
@@ -183,6 +189,8 @@ Main flows to try:
 3. Shake the phone to undo the last add or tick-off (a confirmation appears first).
 4. Household tab: Invite people creates a link and a code. Notifications about someone finishing a shop need a second device in the same household.
 5. Account deletion: Household tab > App settings > Delete my data (also available from the profile menu > Settings). It deletes the account and the data linked to it.
+6. Feedback: Settings > Send feedback. Choose a type, write a message and tap Send. It is sent to us with the app version; the account is attached only if the contact switch is on.
+7. Avatar: Settings > your profile. The emoji keypad only offers emoji; pick one and Save.
 
 Permissions: camera (receipt scan), photo library (choose a receipt photo or a household background), notifications (shopping summaries and restock reminders), motion (shake to undo). All are optional and explained when requested.
 
@@ -210,6 +218,7 @@ People who used the original Shopzyy (version 1.0) have their households moved t
 | Identifiers: device ID (push notification token) | Yes | App functionality |
 | Usage data: other usage data (the last time the app was used) | Yes | App functionality |
 | Diagnostics: other diagnostic data (anonymous error logs, no names, emails or list contents) | No | App functionality |
+| User content: customer support (the optional feedback message; the account is attached only if the user asks to be contacted) | Yes | App functionality |
 
 Not collected: location, contacts, health and fitness, financial info, browsing history, search history, purchases, sensitive info, advertising data. Receipt photos are read on the device and deleted, so they are not collected.
 
@@ -316,7 +325,7 @@ Camera and notification permissions are optional.
 | Personal info: email address | Yes | No | No | App functionality, account management |
 | Personal info: user IDs | Yes | No | No | App functionality, account management |
 | Photos and videos: photos (optional household background) | Yes | No | Yes | App functionality |
-| App activity: other user-generated content (lists, items, history, trip totals) | Yes | No | No | App functionality |
+| App activity: other user-generated content (lists, items, history, trip totals, optional feedback messages) | Yes | No | No | App functionality |
 | App info and performance: diagnostics (anonymous error logs) | Yes | No | No | App functionality |
 | Device or other IDs (push notification token) | Yes | No | No | App functionality |
 | App activity: other actions (the last time the app was used) | Yes | No | No | App functionality |
@@ -345,7 +354,7 @@ bundletool dump manifest --bundle=app-release.aab | grep uses-permission
 
 | Field | Value |
 |---|---|
-| Release name | 1.2.0 |
+| Release name | 1.3.0 |
 | Countries | All, or your chosen list |
 | Pricing | Free |
 
@@ -359,64 +368,64 @@ App Store "What's New" and Google Play "Release notes" (Play allows 500 characte
 
 | Language | Text |
 |---|---|
-| English | • Invite with a QR code, and join a household with a code from anywhere in the app.<br>• Household owners get a notification when someone joins.<br>• A short animated tour shows new users what Shopzyy can do. Replay it in Settings.<br>• Cleaner Settings and Household screens; legal pages open inside the app.<br>• Fixes: people who leave a household now disappear from its member list, joining is more reliable, and the add bar sits correctly on older iPhones. |
-| Español | • Invita con un código QR y únete a un hogar con un código desde cualquier lugar.<br>• Los propietarios de un hogar reciben un aviso cuando alguien se une.<br>• Un breve recorrido animado enseña lo que hace Shopzyy. Repítelo en Ajustes.<br>• Pantallas de Ajustes y Hogar más claras; los textos legales se abren dentro de la app.<br>• Correcciones: quien sale de un hogar desaparece de su lista de miembros, unirse es más fiable y la barra de añadir queda bien en iPhones antiguos. |
-| Français | • Invitez avec un code QR et rejoignez un foyer avec un code, où que vous soyez dans l'app.<br>• Le propriétaire d'un foyer est prévenu quand quelqu'un le rejoint.<br>• Une courte visite animée présente Shopzyy aux nouveaux utilisateurs. Revoyez-la dans les Réglages.<br>• Réglages et écran Foyer plus clairs ; pages légales ouvertes dans l'app.<br>• Correctifs : qui quitte un foyer disparaît de la liste des membres, l'adhésion est plus fiable et la barre d'ajout est bien placée sur les anciens iPhone. |
-| Nederlands | • Nodig uit met een QR-code en sluit je met een code aan bij een huishouden.<br>• Eigenaren van een huishouden krijgen een melding als iemand zich aansluit.<br>• Een korte rondleiding laat zien wat Shopzyy kan. Bekijk hem opnieuw bij Instellingen.<br>• Overzichtelijkere instellingen en huishoudscherm; juridische pagina's openen in de app.<br>• Verbeteringen: wie een huishouden verlaat, verdwijnt uit de ledenlijst, meedoen is betrouwbaarder en de toevoegbalk staat goed op oudere iPhones. |
-| Deutsch | • Lade per QR-Code ein und tritt überall in der App per Code einem Haushalt bei.<br>• Haushaltsbesitzer erhalten eine Benachrichtigung, wenn jemand beitritt.<br>• Eine kurze animierte Tour zeigt, was Shopzyy kann. Wiederhole sie in den Einstellungen.<br>• Übersichtlichere Einstellungen und Haushaltsansicht; rechtliche Seiten öffnen sich in der App.<br>• Korrekturen: Wer einen Haushalt verlässt, verschwindet aus der Mitgliederliste, der Beitritt ist zuverlässiger und die Eingabeleiste sitzt auf älteren iPhones richtig. |
-| Italiano | • Invita con un codice QR e unisciti a una casa con un codice da qualsiasi punto dell'app.<br>• I proprietari di una casa ricevono una notifica quando qualcuno si unisce.<br>• Un breve tour animato mostra cosa può fare Shopzyy. Rivedilo nelle Impostazioni.<br>• Impostazioni e schermata Casa più ordinate; le pagine legali si aprono nell'app.<br>• Correzioni: chi lascia una casa sparisce dall'elenco dei membri, l'adesione è più affidabile e la barra di aggiunta è ben posizionata sui vecchi iPhone. |
+| English | • New Insights in the Household tab: charts, spending trends and a household food health report.<br>• Pick any emoji as your avatar, with skin tones, hair styles and professions.<br>• Receipt scan: add items the scan missed right in the review.<br>• Send feedback and see update alerts from inside the app.<br>• Android: the add bar and text fields now stay above the keyboard. |
+| Español | • Nuevo Análisis en la pestaña Hogar: gráficos, tendencias de gasto y un informe de salud alimentaria del hogar.<br>• Elige cualquier emoji como avatar, con tonos de piel, peinados y profesiones.<br>• Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó.<br>• Envía comentarios y recibe avisos de actualización desde la app.<br>• Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado. |
+| Français | • Nouvelles Analyses dans l'onglet Foyer : graphiques, tendances de dépenses et bilan de santé alimentaire du foyer.<br>• Choisissez n'importe quel émoji comme avatar, avec teintes de peau, coiffures et métiers.<br>• Scan de ticket : ajoutez dans la vérification les articles non détectés.<br>• Envoyez vos remarques et recevez les alertes de mise à jour dans l'app.<br>• Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier. |
+| Nederlands | • Nieuw: Inzichten in het tabblad Huishouden met grafieken, uitgaventrends en een voedingsgezondheidsrapport.<br>• Kies elke emoji als avatar, met huidskleuren, kapsels en beroepen.<br>• Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste.<br>• Stuur feedback en zie updatemeldingen in de app.<br>• Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord. |
+| Deutsch | • Neu: Auswertung im Tab Haushalt mit Diagrammen, Ausgabentrends und einem Ernährungsbericht.<br>• Wähle ein beliebiges Emoji als Avatar, mit Hauttönen, Frisuren und Berufen.<br>• Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat.<br>• Sende Feedback und sieh Update-Hinweise direkt in der App.<br>• Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur. |
+| Italiano | • Nuove Analisi nella scheda Casa: grafici, andamento della spesa e un rapporto sulla salute alimentare.<br>• Scegli qualsiasi emoji come avatar, con tonalità di pelle, acconciature e professioni.<br>• Scansione scontrino: aggiungi nella revisione gli articoli non rilevati.<br>• Invia feedback e ricevi gli avvisi di aggiornamento nell'app.<br>• Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera. |
 
 ### Google Play release notes, ready to paste
 
-Play needs each language between its own tag. Paste this whole block into the release notes box. The last line differs from the App Store text, because the fixes are Android ones.
+Play needs each language between its own tag. Paste this whole block into the release notes box. The text matches the App Store.
 
 ```
 <en-US>
-• Invite with a QR code, and join a household with a code from anywhere in the app.
-• Household owners get a notification when someone joins.
-• A short animated tour shows new users what Shopzyy can do. Replay it in Settings.
-• Cleaner Settings and Household screens; legal pages open inside the app.
-• Fixes: people who leave a household now disappear from its member list, joining is more reliable, and tab names show in dark mode.
+• New Insights in the Household tab: charts, spending trends and a household food health report.
+• Pick any emoji as your avatar, with skin tones, hair styles and professions.
+• Receipt scan: add items the scan missed right in the review.
+• Send feedback and see update alerts from inside the app.
+• Android: the add bar and text fields now stay above the keyboard.
 </en-US>
 
 <es-ES>
-• Invita con un código QR y únete a un hogar con un código desde cualquier lugar.
-• Los propietarios de un hogar reciben un aviso cuando alguien se une.
-• Un breve recorrido animado enseña lo que hace Shopzyy. Repítelo en Ajustes.
-• Pantallas de Ajustes y Hogar más claras; los textos legales se abren dentro de la app.
-• Correcciones: quien sale de un hogar desaparece de su lista de miembros, unirse es más fiable y las pestañas se ven en modo oscuro.
+• Nuevo Análisis en la pestaña Hogar: gráficos, tendencias de gasto y un informe de salud alimentaria del hogar.
+• Elige cualquier emoji como avatar, con tonos de piel, peinados y profesiones.
+• Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó.
+• Envía comentarios y recibe avisos de actualización desde la app.
+• Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado.
 </es-ES>
 
 <fr-FR>
-• Invitez avec un code QR et rejoignez un foyer avec un code, où que vous soyez dans l'app.
-• Le propriétaire d'un foyer est prévenu quand quelqu'un le rejoint.
-• Une courte visite animée présente Shopzyy aux nouveaux utilisateurs. Revoyez-la dans les Réglages.
-• Réglages et écran Foyer plus clairs ; pages légales ouvertes dans l'app.
-• Correctifs : qui quitte un foyer disparaît de la liste des membres, l'adhésion est plus fiable et les noms des onglets s'affichent en mode sombre.
+• Nouvelles Analyses dans l'onglet Foyer : graphiques, tendances de dépenses et bilan de santé alimentaire du foyer.
+• Choisissez n'importe quel émoji comme avatar, avec teintes de peau, coiffures et métiers.
+• Scan de ticket : ajoutez dans la vérification les articles non détectés.
+• Envoyez vos remarques et recevez les alertes de mise à jour dans l'app.
+• Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier.
 </fr-FR>
 
 <nl-NL>
-• Nodig uit met een QR-code en sluit je met een code aan bij een huishouden.
-• Eigenaren van een huishouden krijgen een melding als iemand zich aansluit.
-• Een korte rondleiding laat zien wat Shopzyy kan. Bekijk hem opnieuw bij Instellingen.
-• Overzichtelijkere instellingen en huishoudscherm; juridische pagina's openen in de app.
-• Verbeteringen: wie een huishouden verlaat, verdwijnt uit de ledenlijst, meedoen is betrouwbaarder en tabnamen zijn zichtbaar in de donkere modus.
+• Nieuw: Inzichten in het tabblad Huishouden met grafieken, uitgaventrends en een voedingsgezondheidsrapport.
+• Kies elke emoji als avatar, met huidskleuren, kapsels en beroepen.
+• Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste.
+• Stuur feedback en zie updatemeldingen in de app.
+• Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord.
 </nl-NL>
 
 <de-DE>
-• Lade per QR-Code ein und tritt überall in der App per Code einem Haushalt bei.
-• Haushaltsbesitzer erhalten eine Benachrichtigung, wenn jemand beitritt.
-• Eine kurze animierte Tour zeigt, was Shopzyy kann. Wiederhole sie in den Einstellungen.
-• Übersichtlichere Einstellungen und Haushaltsansicht; rechtliche Seiten öffnen sich in der App.
-• Korrekturen: Wer einen Haushalt verlässt, verschwindet aus der Mitgliederliste, der Beitritt ist zuverlässiger und Tab-Namen sind im Dunkelmodus sichtbar.
+• Neu: Auswertung im Tab Haushalt mit Diagrammen, Ausgabentrends und einem Ernährungsbericht.
+• Wähle ein beliebiges Emoji als Avatar, mit Hauttönen, Frisuren und Berufen.
+• Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat.
+• Sende Feedback und sieh Update-Hinweise direkt in der App.
+• Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur.
 </de-DE>
 
 <it-IT>
-• Invita con un codice QR e unisciti a una casa con un codice da qualsiasi punto dell'app.
-• I proprietari di una casa ricevono una notifica quando qualcuno si unisce.
-• Un breve tour animato mostra cosa può fare Shopzyy. Rivedilo nelle Impostazioni.
-• Impostazioni e schermata Casa più ordinate; le pagine legali si aprono nell'app.
-• Correzioni: chi lascia una casa sparisce dall'elenco dei membri, l'adesione è più affidabile e i nomi delle schede si vedono in modalità scura.
+• Nuove Analisi nella scheda Casa: grafici, andamento della spesa e un rapporto sulla salute alimentare.
+• Scegli qualsiasi emoji come avatar, con tonalità di pelle, acconciature e professioni.
+• Scansione scontrino: aggiungi nella revisione gli articoli non rilevati.
+• Invia feedback e ricevi gli avvisi di aggiornamento nell'app.
+• Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera.
 </it-IT>
 ```
 
@@ -426,12 +435,12 @@ The full English description is above. The other five languages need the descrip
 
 | Language | Subtitle (30) | Promotional text (170) | Keywords (100) | Play short description (80) |
 |---|---|---|---|---|
-| English | `One list for your household` | `Add items in a sentence, tick them off at the shop and everyone sees it live. Scan your receipt to tick off your list and save the total.` | `grocery,groceries,household,family,roommates,couples,receipt,scanner,restock,reminders,together` | `A shared shopping list for your household. Add, tick off and scan receipts.` |
-| Español | `Una lista para todo el hogar` | `Añade artículos en una frase, márcalos en la tienda y todos lo ven al instante. Escanea el ticket para marcar tu lista y guardar el total.` | `compra,supermercado,hogar,familia,compañeros,pareja,ticket,escáner,recordatorios,juntos,despensa` | `Lista de la compra compartida para tu hogar. Añade, marca y escanea tickets.` |
-| Français | `Une liste pour tout le foyer` | `Ajoutez des articles en une phrase, cochez-les au magasin et tout le monde le voit aussitôt. Scannez le ticket pour cocher votre liste et garder le total.` | `courses,supermarché,foyer,famille,colocataires,couple,ticket,scanner,rappels,ensemble,garde-manger` | `Liste de courses partagée pour votre foyer. Ajoutez, cochez, scannez.` |
-| Nederlands | `Eén lijst voor het hele huis` | `Voeg artikelen toe in één zin, vink ze af in de winkel en iedereen ziet het direct. Scan je bonnetje om je lijst af te vinken en het totaal op te slaan.` | `boodschappen,supermarkt,huishouden,gezin,huisgenoten,stel,bonnetje,scanner,herinneringen,samen` | `Gedeelde boodschappenlijst voor je huishouden. Toevoegen, afvinken, scannen.` |
-| Deutsch | `Eine Liste für den Haushalt` | `Artikel in einem Satz hinzufügen, im Laden abhaken und alle sehen es sofort. Scanne den Kassenbon, um die Liste abzuhaken und die Summe zu speichern.` | `einkauf,supermarkt,haushalt,familie,mitbewohner,paar,kassenbon,scanner,erinnerung,gemeinsam` | `Gemeinsame Einkaufsliste für den Haushalt. Hinzufügen, abhaken, scannen.` |
-| Italiano | `Una lista per tutta la casa` | `Aggiungi articoli in una frase, spuntali al negozio e tutti li vedono subito. Scansiona lo scontrino per spuntare la lista e salvare il totale.` | `spesa,supermercato,casa,famiglia,coinquilini,coppia,scontrino,scanner,promemoria,insieme` | `Lista della spesa condivisa per la tua casa. Aggiungi, spunta, scansiona.` |
+| English | • Receipt scan: add items the scan missed right in the review, with suggestions, units and emoji.<br>• Android: the add bar and text fields now stay above the keyboard.<br>• A festive Christmas icon until 29 December.<br>• Smaller fixes and polish. |
+| Español | • Escaneo de tickets: añade en la revisión los artículos que el escaneo no detectó, con sugerencias, unidades y emojis.<br>• Android: la barra de añadir y los campos de texto ahora quedan sobre el teclado.<br>• Un icono navideño hasta el 29 de diciembre.<br>• Pequeñas correcciones y mejoras. |
+| Français | • Scan de ticket : ajoutez dans la vérification les articles non détectés, avec suggestions, unités et emojis.<br>• Android : la barre d'ajout et les champs de texte restent désormais au-dessus du clavier.<br>• Une icône de Noël jusqu'au 29 décembre.<br>• Petits correctifs et améliorations. |
+| Nederlands | • Bonnetje scannen: voeg bij het nakijken artikelen toe die de scan miste, met suggesties, eenheden en emoji.<br>• Android: de toevoegbalk en tekstvelden blijven nu boven het toetsenbord.<br>• Een kerstachtig icoon tot 29 december.<br>• Kleine verbeteringen en afwerking. |
+| Deutsch | • Kassenbon-Scan: Ergänze beim Prüfen Artikel, die der Scan verpasst hat, mit Vorschlägen, Einheiten und Emojis.<br>• Android: Die Eingabeleiste und Textfelder bleiben jetzt über der Tastatur.<br>• Ein weihnachtliches Symbol bis zum 29. Dezember.<br>• Kleine Korrekturen und Feinschliff. |
+| Italiano | • Scansione scontrino: aggiungi nella revisione gli articoli non rilevati, con suggerimenti, unità ed emoji.<br>• Android: la barra di aggiunta e i campi di testo restano ora sopra la tastiera.<br>• Un'icona natalizia fino al 29 dicembre.<br>• Piccole correzioni e miglioramenti. |
 
 ---
 
@@ -444,7 +453,7 @@ The full English description is above. The other five languages need the descrip
 5. **Check the pages are live:** open the privacy, terms, support and delete-account links from a phone.
 6. **Android:** rebuild with `npm run prebuild:prod`, then confirm the permission list with `bundletool` as shown above.
 
-## TestFlight checklist for 1.2.0
+## TestFlight checklist for 1.3.0
 
 Use a real phone and the TestFlight build, with the functions, rules and hosting already deployed to production.
 
@@ -465,3 +474,14 @@ Use a real phone and the TestFlight build, with the functions, rules and hosting
 15. **Owner alert:** the owner's phone gets "X joined Y" when someone joins, tapping it opens the Household tab, and Settings → Notifications → New member alerts turns it off.
 16. **Settings and Household pages:** the new groups, sub-pages and Back button work, Delete my data still works, and choosing a household photo from the Background sheet does not freeze.
 17. **Older iPhones:** on an iPhone XS or similar, the add bar sits directly above the tab bar.
+18. **Emoji keypad:** Settings → your profile. Pick an emoji from each tab, save, and check it shows on the List, Household and Activity screens and on a second phone.
+19. **Feedback:** Settings → Send feedback. Send one with and one without the contact switch, and check both appear in the Firebase console under `feedback` (with the email only on the first).
+20. **Update banner:** the `syncStoreVersions` function fills `config/app` by itself. To test, force-run it in Cloud Scheduler, or temporarily set `latestVersionIos` to a version above the installed one in Firestore `config/app`: the banner shows on the List tab, Later hides it, and Settings shows "Update available". The function will put the real store version back (it only raises values, so lower the test value by deleting the field).
+21. **Rate Shopzyy:** the Settings row opens the App Store review page.
+22. **Receipt review, add an item:** scan a receipt, type an item that is not on the receipt or the list (for example "2 kg rice, milk") in the Add an item row, and confirm. It appears as a bought item. Type one that matches a list item and check it ticks that item off.
+23. **Android keyboard:** on an Android phone the add bar, the sign-in fields and the sheets (feedback, item editor, trip total) all stay visible above the keyboard.
+24. **Christmas icon:** open the app between 1 and 29 December. The home-screen icon changes to the Santa-hat basket (iOS shows its own "You have changed the icon" notice). On the first open after 29 December it changes back. A phone that never opens the app keeps the icon it had.
+25. **Insights:** Household → Insights opens as a sheet. Check the food health card, the charts, and that the period, year and month menu changes the numbers. With an empty household it shows "No insights yet".
+26. **What's new:** after updating from 1.2.2 the "What's new in Shopzyy" pages show once, never together with the welcome tour. A fresh install shows only the welcome tour (with its Insights page), then no "What's new".
+27. **Seasonal extras (1 January to 30 January):** the splash shows fireworks and "Happy New Year 2027" for at least 5 seconds. From 25 November to 30 January a banner and Settings row open "Your year recap", which is personal to the signed-in user. The banner disappears once it has been opened and closed. Test early by setting the phone date, then set it back.
+28. **Android:** Insights, the recap and What's new look right with the system bars (gesture and 3-button navigation), dark mode, and the back button closes them.

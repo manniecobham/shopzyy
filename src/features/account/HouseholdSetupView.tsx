@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { KeyboardInset } from '../../components/KeyboardInset';
 import { useJoinHousehold } from '../household/useJoinHousehold';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,7 +24,8 @@ export function HouseholdSetupView() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.groupedBackground }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardInset>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" enabled={Platform.OS === 'ios'}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
           <Text style={[s.title, { color: t.label }]}>{account.profile?.name ? tr('Hi, {name}', { name: account.profile.name }) : tr('Hi there')}</Text>
 
@@ -49,6 +51,7 @@ export function HouseholdSetupView() {
           </FormSection>
         </ScrollView>
       </KeyboardAvoidingView>
+      </KeyboardInset>
       <LoadingOverlay visible={join.joining || join.arriving} message={join.message} />
     </SafeAreaView>
   );

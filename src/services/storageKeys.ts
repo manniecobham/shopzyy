@@ -14,4 +14,7 @@ export const StorageKeys = {
   hasSeenReceiptIntro: 'shopzy.hasSeenReceiptIntro',
   pendingInvite: 'shopzy.pendingInvite',
   referrerChecked: 'shopzy.referrerChecked',
+  reviewAskedAt: 'shopzy.reviewAskedAt',
+  whatsNewSeen: 'shopzy.whatsNewSeen',
+  recapSeenYear: 'shopzy.recapSeenYear',
 } as const;

@@ -10,6 +10,8 @@ const ICONS = {
   'arrow.up.circle.fill': 'arrow_circle_up',
   'arrow.uturn.backward': 'undo',
   'bag': 'shopping_bag',
+  'chart.pie': 'pie_chart',
+  'bubble.left': 'chat_bubble',
   'bell.badge': 'notifications',
   'cart': 'shopping_cart',
   'cart.badge.questionmark': 'shopping_cart',
@@ -51,11 +53,14 @@ const ICONS = {
   'plus.circle.fill': 'add_circle',
   'sparkles': 'auto_awesome',
   'square.and.arrow.down': 'download',
+  'star': 'star',
   'square.grid.2x2': 'grid_view',
   'stethoscope': 'stethoscope',
   'tag': 'sell',
   'trash': 'delete',
   'wifi.slash': 'wifi_off',
+  'square.and.arrow.up': 'share',
+  'face.smiling': 'mood',
   'xmark': 'close',
 } as const;
 
